@@ -1,0 +1,35 @@
+[
+ {
+  "file": "zh-single.pdf"
+ },
+ {
+  "file": "en-single.pdf"
+ },
+ {
+  "file": "en-sidebar.pdf"
+ },
+ {
+  "file": "fr-twopage.pdf"
+ },
+ {
+  "file": "left-dates.pdf"
+ },
+ {
+  "file": "zh-single.png",
+  "ocr": true,
+  "loose": true,
+  "like": "zh-single.pdf"
+ },
+ {
+  "file": "en-sidebar.png",
+  "ocr": true,
+  "loose": true,
+  "like": "en-sidebar.pdf"
+ },
+ {
+  "file": "zh-image.pdf",
+  "ocr": true,
+  "loose": true,
+  "like": "zh-single.pdf"
+ }
+]

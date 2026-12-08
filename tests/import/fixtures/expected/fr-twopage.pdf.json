@@ -1,0 +1,100 @@
+{
+ "name": "Camille Durand",
+ "contacts": [
+  "cell:+33 6 00 00 00 00",
+  "mail:camille.durand@example.fr",
+  "pin:Lyon, France"
+ ],
+ "stats": [],
+ "summary": "",
+ "sections": [
+  {
+   "title": "EXPÉRIENCES PROFESSIONNELLES",
+   "kind": "entry",
+   "entries": [
+    {
+     "org": "Société Exemple 1",
+     "date": "09/2011 – 08/2012",
+     "sub": "Chargée de marketing opérationnel",
+     "place": "Lyon, France",
+     "note": "",
+     "bullets": [
+      "Pilotage de campagnes multicanales (e-mail, réseaux sociaux,",
+      "Coordination avec les équipes commerciales pour la création ",
+      "Organisation de deux salons par an et gestion d'un budget év"
+     ]
+    },
+    {
+     "org": "Société Exemple 2",
+     "date": "09/2012 – 08/2013",
+     "sub": "Chargée de marketing opérationnel",
+     "place": "Lyon, France",
+     "note": "",
+     "bullets": [
+      "Pilotage de campagnes multicanales (e-mail, réseaux sociaux,",
+      "Coordination avec les équipes commerciales pour la création ",
+      "Organisation de deux salons par an et gestion d'un budget év"
+     ]
+    },
+    {
+     "org": "Société Exemple 3",
+     "date": "09/2013 – 08/2014",
+     "sub": "Chargée de marketing opérationnel",
+     "place": "Lyon, France",
+     "note": "",
+     "bullets": [
+      "Pilotage de campagnes multicanales (e-mail, réseaux sociaux,",
+      "Coordination avec les équipes commerciales pour la création ",
+      "Organisation de deux salons par an et gestion d'un budget év"
+     ]
+    },
+    {
+     "org": "Société Exemple 4",
+     "date": "09/2014 – 08/2015",
+     "sub": "Chargée de marketing opérationnel",
+     "place": "Lyon, France",
+     "note": "",
+     "bullets": [
+      "Pilotage de campagnes multicanales (e-mail, réseaux sociaux,",
+      "Coordination avec les équipes commerciales pour la création ",
+      "Organisation de deux salons par an et gestion d'un budget év"
+     ]
+    },
+    {
+     "org": "Société Exemple 5",
+     "date": "09/2015 – 08/2016",
+     "sub": "Chargée de marketing opérationnel",
+     "place": "Lyon, France",
+     "note": "",
+     "bullets": [
+      "Pilotage de campagnes multicanales (e-mail, réseaux sociaux,",
+      "Coordination avec les équipes commerciales pour la création ",
+      "Organisation de deux salons par an et gestion d'un budget év"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "FORMATION",
+   "kind": "entry",
+   "entries": [
+    {
+     "org": "Université Exemple",
+     "date": "2008 – 2010",
+     "sub": "Master Marketing et Communication",
+     "place": "Lyon, France",
+     "note": "",
+     "bullets": []
+    }
+   ]
+  },
+  {
+   "title": "COMPÉTENCES",
+   "kind": "chip",
+   "entries": [
+    "Langues : | français (langue maternelle), anglais (courant), italien (in",
+    "Outils : | Pack Office, HubSpot, Canva, Google Analytics"
+   ]
+  }
+ ]
+}

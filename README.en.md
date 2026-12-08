@@ -36,7 +36,7 @@ Or skip the fiddling and press *Fill one page*: a binary search finds the looses
 | Edit in place | Name, dates, city, every bullet. <kbd>Enter</kbd> adds one, <kbd>Tab</kbd> demotes it to a sub-bullet and <kbd>⇧Tab</kbd> promotes it back, <kbd>⌫</kbd> on an empty one deletes it, <kbd>⌘B</kbd> bolds |
 | Label sections | "+ Label section" at the foot of the sheet adds the languages / tools kind of block — a solid label box on the left (seven colours), one line of content on the right |
 | Copy the bullets | Hover an entry and hit ⧉ in its toolbar: every bullet of that entry lands on the clipboard — `· ` at the top level, an indented `◦ ` for sub-bullets, empty ones skipped |
-| Import a résumé | Upload `.pdf` / `.docx` / `.txt` / `.md`, or paste text; it is split into sections, entries and bullets, with a preview first and an automatic backup version |
+| Import a résumé | Upload `.pdf` / `.docx` / `.txt` / `.md`, or paste text; it is split into sections, entries and bullets. Two-column and sidebar PDFs are read column by column, running headers and footers are dropped, and images (`.png` / `.jpg`) and scanned PDFs are recognised inside the browser. The result comes up as a tree you can drag into shape — sections, entries, bullets — before anything is replaced, with an automatic backup version |
 | Four spacing levels | Sliders for sections, entries, bullets and header space, plus size, leading, margins, name size and contact size |
 | Fill N pages | Too much tightens, too little opens up, landing exactly on one page or two |
 | Smart page breaks | An entry a page edge would cut is moved down whole, and pages keep a normal head and foot margin. The gap is drawn while you edit, so the gap on screen is the gap that prints |
@@ -58,6 +58,7 @@ src/
 docs/
   guide.html           the illustrated manual (Chinese)
   screenshot.png
+tests/import/          import regression tests (fictional sample résumés only)
 ```
 
 After editing `src/source.html`:
@@ -67,6 +68,21 @@ python3 src/build.py
 ```
 
 Python 3 and nothing else — no npm, no bundler. `source.html` is plain HTML/CSS/JS: the logic sits in one IIFE, the styles in a single `<style>` block at the top.
+
+Image import uses tesseract.js 7.0.0 (with tesseract.js-core and the English / Chinese / French `best_int` data, all Apache-2.0). It is neither inlined nor kept in this repository: it is served from `cv-maker-amp.pages.dev/ocr/` and downloaded only after the user agrees. Point `OCR_BASE` in `src/source.html` elsewhere if you deploy your own copy.
+
+### Import regression tests
+
+After changing how PDFs, images or text are parsed:
+
+```bash
+python3 tests/import/run.py                          # text-layer PDF samples
+python3 tests/import/run.py --ocr <tesseract assets>  # plus the image samples
+python3 tests/import/run.py --private ~/my-cvs       # your own résumés (keep them out of the repo)
+python3 tests/import/run.py --update                 # once the new output looks right, write it to expected/
+```
+
+It serves the repo locally, opens `cv-maker.html#cvtest` in headless Chrome (that way of opening sends no statistics), and compares each sample's parse with `expected/`. The samples are fictional: one-column Chinese, one-column English, a sidebar layout, two pages with running headers, dates on the left, and image versions of them.
 
 ## Read this before changing the code
 
@@ -94,6 +110,7 @@ Static HTML is tagged `data-i18n="key"`, with the Chinese left in the tag and sw
 
 - Your text, photo and every version are written to this browser's `localStorage` and **never uploaded**. Clearing site data clears them too, so export a `.json` backup for anything you care about.
 - The tool reports once when it **opens** and once when you **leave**, to count how many people use it, how many on a given day, roughly which country they are in, and how long a session runs. Everything it sends is: one randomly generated anonymous id, an id for this session, and the number of seconds the session actually lasted. The country is what Cloudflare's edge sees, not something the page sends. **No device information, not a byte of your résumé, and no server-side logs.** The switch is in the About card; with it off, not even the anonymous id is generated.
+- **Importing an image or a scanned PDF** first downloads a text-recognition engine from `cv-maker-amp.pages.dev/ocr/` (tesseract.js plus English / Chinese / French data, about 9 MB), once. The page asks before downloading and does nothing if you decline; the image is read inside the browser and **never uploaded**. Text PDFs, Word files and plain text never trigger this request.
 - **If you fork this, blank out `HIT_URL`** (search `var HIT_URL` in `src/source.html`), or your deployment will report into the author's counter. Blank means the feature does not exist at all.
 
 ## Licence

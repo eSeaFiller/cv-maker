@@ -1,0 +1,105 @@
+{
+ "name": "Sam Rivera",
+ "contacts": [
+  "pin:Data-minded brand marketer",
+  "cell:+1 555 0100 222",
+  "mail:sam.rivera@example.com",
+  "web:github.com/samrivera-example"
+ ],
+ "stats": [],
+ "summary": "",
+ "sections": [
+  {
+   "title": "EDUCATION",
+   "kind": "entry",
+   "entries": [
+    {
+     "org": "State University of Example",
+     "date": "2019 – 2021",
+     "sub": "MA Marketing Analytics",
+     "place": "Boston",
+     "note": "",
+     "bullets": []
+    },
+    {
+     "org": "Lakeside College",
+     "date": "2015 – 2019",
+     "sub": "BA Psychology",
+     "place": "Chicago",
+     "note": "",
+     "bullets": []
+    }
+   ]
+  },
+  {
+   "title": "SKILLS",
+   "kind": "chip",
+   "entries": [
+    "SQL, Python, Tableau",
+    "A/B testing, survey design Figma, Canva"
+   ]
+  },
+  {
+   "title": "LANGUAGES",
+   "kind": "chip",
+   "entries": [
+    "English — native",
+    "Spanish — fluent",
+    "French — intermediate"
+   ]
+  },
+  {
+   "title": "INTERESTS",
+   "kind": "chip",
+   "entries": [
+    "Bouldering, film photography, community gardening"
+   ]
+  },
+  {
+   "title": "EXPERIENCE",
+   "kind": "entry",
+   "entries": [
+    {
+     "org": "Fabrikam Outdoors",
+     "date": "2022 – Present",
+     "sub": "Brand Marketing Manager · Denver",
+     "place": "",
+     "note": "",
+     "bullets": [
+      "Repositioned the trail-running line around durability claims",
+      "Set up a quarterly brand-tracking survey with 2,000 responde",
+      "Managed two agencies and a freelance creative pool on a $1.2"
+     ]
+    },
+    {
+     "org": "Tailspin Toys",
+     "date": "2021 – 2022",
+     "sub": "Marketing Analyst · Seattle",
+     "place": "",
+     "note": "",
+     "bullets": [
+      "Built the weekly attribution dashboard used by five channel ",
+      "Designed a holdout test that showed catalogue mailings drove"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "PROJECTS",
+   "kind": "entry",
+   "entries": [
+    {
+     "org": "",
+     "date": "",
+     "sub": "",
+     "place": "",
+     "note": "",
+     "bullets": [
+      "Open Survey Kit 2023",
+      "Open-source templates for small brands running their first c"
+     ]
+    }
+   ]
+  }
+ ]
+}

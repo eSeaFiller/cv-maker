@@ -1,0 +1,73 @@
+{
+ "name": "Jordan Lee",
+ "contacts": [
+  "cell:+49 30 0000000",
+  "mail:jordan.lee@example.de",
+  "pin:Berlin"
+ ],
+ "stats": [],
+ "summary": "",
+ "sections": [
+  {
+   "title": "Work experience",
+   "kind": "entry",
+   "entries": [
+    {
+     "org": "Customer Insights Lead, Example GmbH",
+     "date": "Jan 2021 – Present",
+     "sub": "",
+     "place": "",
+     "note": "",
+     "bullets": [
+      "Run the quarterly customer survey programme and present find",
+      "Introduced a churn-risk score now used by all account manage",
+      "Hired and coached a team of three analysts."
+     ]
+    },
+    {
+     "org": "Market Research Analyst, Sample AG",
+     "date": "Jun 2018 – Dec 2020",
+     "sub": "",
+     "place": "",
+     "note": "",
+     "bullets": [
+      "Designed and analysed 20+ ad-hoc studies for consumer brands",
+      "Automated recurring tracker reports in R, saving two days pe",
+      "Sep 2016 – May Research Assistant, Institute of Example Stud",
+      "【2018】Supported fieldwork and coding for a longitudinal pane"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Education and training",
+   "kind": "entry",
+   "entries": [
+    {
+     "org": "MSc Applied Statistics, Example University",
+     "date": "2014 – 2016",
+     "sub": "",
+     "place": "",
+     "note": "",
+     "bullets": []
+    },
+    {
+     "org": "BSc Sociology, Example University",
+     "date": "2011 – 2014",
+     "sub": "",
+     "place": "",
+     "note": "",
+     "bullets": []
+    }
+   ]
+  },
+  {
+   "title": "Skills",
+   "kind": "chip",
+   "entries": [
+    "Languages: | German (C2), English (native)",
+    "Tools: | R, SPSS, Qualtrics, Tableau"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>CV Maker · import regression</title>
+<style>
+  body{font:13px/1.5 -apple-system,"PingFang SC",sans-serif;margin:20px;color:#222}
+  table{border-collapse:collapse;margin:10px 0}
+  td,th{border:1px solid #ddd;padding:4px 8px;text-align:left;vertical-align:top}
+  .pass{color:#17803d;font-weight:600}.fail{color:#c0262d;font-weight:600}.new{color:#a05a00;font-weight:600}.warn{color:#a05a00;font-weight:600}
+  pre{background:#f6f6f6;padding:8px;white-space:pre-wrap;max-height:240px;overflow:auto;font-size:11px}
+  iframe{width:900px;height:120px;border:1px solid #ddd}
+</style>
+<h1>Import regression</h1>
+<p>Runs every fixture in <code>manifest.json</code> through the real <code>cv-maker.html</code> (opened with <code>#cvtest</code>:
+no telemetry, nothing saved) and compares the parse with <code>expected/</code>.
+Query: <code>?dir=fixtures/</code> · <code>&amp;ocr=/ocr/</code> (OCR fixtures are skipped without it) · <code>&amp;report=1</code> (POST results back to run.py).</p>
+<div id="sum">loading…</div>
+<table id="tab"><tr><th>fixture</th><th>result</th><th>details</th></tr></table>
+<iframe id="app" title="CV Maker under test"></iframe>
+<script>
+(function(){
+  var P = new URLSearchParams(location.search);
+  var DIR = P.get("dir") || "fixtures/";
+  if(!/\/$/.test(DIR)) DIR += "/";
+  var OCR = P.get("ocr") || "";
+  var APP = P.get("app") || "../../cv-maker.html";
+  var frame = document.getElementById("app");
+  frame.src = APP + "#cvtest" + (OCR ? "&ocr=" + encodeURIComponent(OCR) : "");
+
+  function plain(h){ var d = document.createElement("div"); d.innerHTML = h || ""; return d.textContent.replace(/\s+/g, " ").trim(); }
+  // what we pin down: everything a user would notice in the editor, bullets cut to 60 chars
+  function signature(d){
+    if(!d) return null;
+    var h = d.header;
+    return {
+      name: plain(h.name),
+      contacts: h.contacts.map(function(c){ return c.type + ":" + plain(c.text); }),
+      stats: (h.stats || []).map(function(s){ return plain(s.num) + plain(s.unit) + " " + plain(s.label); }),
+      summary: plain(h.summary).slice(0, 80),
+      sections: d.sections.map(function(s){
+        return {title: plain(s.title), kind: s.kind, entries: s.entries.map(function(e){
+          if(s.kind === "chip") return (e.label ? plain(e.label) + " | " : "") + plain(e.text).slice(0, 60);
+          return {org: plain(e.org), date: plain(e.date), sub: plain(e.sub), place: plain(e.place), note: plain(e.note),
+                  bullets: (e.bullets || []).map(function(b){ return plain(typeof b === "string" ? b : b.t).slice(0, 60); })};
+        })};
+      })
+    };
+  }
+  function diff(a, b, path, out){
+    if(out.length > 12) return out;
+    if(typeof a !== typeof b || Array.isArray(a) !== Array.isArray(b) || a === null || b === null || typeof a !== "object"){
+      if(JSON.stringify(a) !== JSON.stringify(b)) out.push(path + ": expected " + JSON.stringify(b) + " got " + JSON.stringify(a));
+      return out;
+    }
+    if(Array.isArray(a)){
+      if(a.length !== b.length) out.push(path + ".length: expected " + b.length + " got " + a.length);
+      for(var i = 0; i < Math.min(a.length, b.length); i++) diff(a[i], b[i], path + "[" + i + "]", out);
+      return out;
+    }
+    Object.keys(b).forEach(function(k){ diff(a[k], b[k], path + "." + k, out); });
+    return out;
+  }
+  // OCR output varies a little between engine builds: check the shape, not the letters
+  function looseDiff(a, b){
+    var out = [];
+    if(!a.name) out.push("no name");
+    var norm = function(t){ return t.toLowerCase().replace(/[^a-z0-9㐀-鿿]/g, ""); };
+    var got = a.sections.map(function(s){ return norm(s.title); });
+    var hit = 0;
+    b.sections.forEach(function(s){
+      var i = got.indexOf(norm(s.title));
+      if(i < 0){ out.push("missing section " + s.title); return; }
+      hit++;
+      var n = a.sections[i].entries.length, m = s.entries.length;
+      if(Math.abs(n - m) > 1) out.push(s.title + ": " + n + " entries, expected ~" + m);
+    });
+    if(Math.abs(a.sections.length - b.sections.length) > 1) out.push("sections: " + a.sections.length + " vs " + b.sections.length);
+    return out;
+  }
+
+  function row(name, cls, text, detail){
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td></td><td></td><td></td>";
+    tr.children[0].textContent = name;
+    tr.children[1].textContent = text; tr.children[1].className = cls;
+    if(detail){ var pre = document.createElement("pre"); pre.textContent = detail; tr.children[2].appendChild(pre); }
+    document.getElementById("tab").appendChild(tr);
+  }
+
+  function ready(){
+    return new Promise(function(res, rej){
+      var t0 = Date.now();
+      (function poll(){
+        var w = frame.contentWindow;
+        if(w && w.CVImport) return res(w.CVImport);
+        if(Date.now() - t0 > 20000) return rej(new Error("cv-maker.html did not expose CVImport (#cvtest)"));
+        setTimeout(poll, 100);
+      })();
+    });
+  }
+
+  function readFixture(api, f){
+    return fetch(DIR + f.file).then(function(r){
+      if(!r.ok) throw new Error("cannot fetch " + f.file);
+      return r.blob();
+    }).then(function(blob){
+      if(/\.pdf$/i.test(f.file)) return blob.arrayBuffer().then(function(b){ return api.pdfToText(b); });
+      if(/\.(png|jpe?g|webp)$/i.test(f.file)) return api.imageToText(blob);
+      if(/\.docx$/i.test(f.file)) return blob.arrayBuffer().then(function(b){ return api.docxToText(b); });
+      return blob.text();
+    });
+  }
+
+  var results = [];
+  Promise.all([ready(), fetch(DIR + "manifest.json").then(function(r){ return r.json(); })]).then(function(got){
+    var api = got[0], list = got[1], chain = Promise.resolve();
+    list.forEach(function(f){
+      chain = chain.then(function(){
+        if(f.ocr && !OCR){ results.push({file:f.file, status:"skip"}); row(f.file, "new", "skipped (needs &ocr=)"); return; }
+        var t0 = Date.now();
+        return readFixture(api, f).then(function(text){
+          var sig = signature(api.parseResume(text));
+          // an image of a fixture is checked against that fixture's text-layer result
+          return fetch(DIR + "expected/" + (f.like || f.file) + ".json").then(function(r){ return r.ok ? r.json() : null; }).then(function(exp){
+            var ms = Date.now() - t0, res = {file:f.file, ms:ms, actual:sig, text:text};
+            if(!exp){ res.status = "new"; row(f.file, "new", "no expected file yet", JSON.stringify(sig, null, 1).slice(0, 1500)); }
+            else{
+              var d = f.loose ? looseDiff(sig, exp) : diff(sig, exp, "$", []);
+              // "warn": a known-hard fixture (a dense design, a low-res image) — reported, never fails the run
+              res.status = d.length ? (f.warn ? "warn" : "fail") : "pass"; res.diff = d;
+              row(f.file, res.status, res.status + " · " + ms + " ms", d.join("\n"));
+            }
+            results.push(res);
+          });
+        }).catch(function(e){
+          results.push({file:f.file, status:"fail", diff:[String(e && e.message || e)]});
+          row(f.file, "fail", "error", String(e && e.stack || e));
+        });
+      });
+    });
+    return chain;
+  }).then(function(){
+    var n = function(s){ return results.filter(function(r){ return r.status === s; }).length; };
+    var line = "pass " + n("pass") + " · fail " + n("fail") + " · warn " + n("warn") + " · new " + n("new") + " · skip " + n("skip");
+    document.getElementById("sum").textContent = line;
+    document.title = (n("fail") ? "FAIL " : "DONE ") + line;
+    if(P.get("report")) return fetch("/result", {method:"POST", body: JSON.stringify(results)});
+  }).catch(function(e){
+    document.getElementById("sum").textContent = "runner error: " + e.message;
+    if(P.get("report")) fetch("/result", {method:"POST", body: JSON.stringify([{file:"(runner)", status:"fail", diff:[e.message]}])});
+  });
+})();
+</script>

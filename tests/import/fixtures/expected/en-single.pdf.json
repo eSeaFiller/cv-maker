@@ -1,0 +1,65 @@
+{
+ "name": "Alex Morgan",
+ "contacts": [
+  "cell:+44 7700 900123",
+  "mail:alex.morgan@example.com",
+  "link:linkedin.com/in/alex-morgan-example",
+  "pin:London, UK"
+ ],
+ "stats": [],
+ "summary": "Product marketer with three years of B2B SaaS experience across launch, pricing ",
+ "sections": [
+  {
+   "title": "EXPERIENCE",
+   "kind": "entry",
+   "entries": [
+    {
+     "org": "Northwind Analytics",
+     "date": "Mar 2022 – Present",
+     "sub": "Product Marketing Manager",
+     "place": "London, UK",
+     "note": "",
+     "bullets": [
+      "Led the go-to-market for a self-serve analytics tier, coordi",
+      "Ran 11 pricing experiments with the growth team and retired ",
+      "Built a win/loss interview programme with customer success; "
+     ]
+    },
+    {
+     "org": "Contoso Retail Group",
+     "date": "Sep 2020 – Feb 2022",
+     "sub": "Marketing Associate",
+     "place": "Manchester, UK",
+     "note": "",
+     "bullets": [
+      "Managed a £400k annual paid-social budget across four brands",
+      "Produced the monthly performance deck for the leadership tea"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "EDUCATION",
+   "kind": "entry",
+   "entries": [
+    {
+     "org": "University of Somewhere",
+     "date": "Sep 2017 – Jun 2020",
+     "sub": "BSc Economics and Management, First Class Honours",
+     "place": "Bristol, UK",
+     "note": "",
+     "bullets": []
+    }
+   ]
+  },
+  {
+   "title": "SKILLS",
+   "kind": "chip",
+   "entries": [
+    "Languages: | English (native), Spanish (professional), Mandarin (basic)",
+    "Tools: | HubSpot, Salesforce, SQL, Looker, Figma",
+    "Interests: | long-distance running, community radio"
+   ]
+  }
+ ]
+}

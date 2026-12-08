@@ -125,6 +125,8 @@
   }
   .about .tele-note p{margin:0;font-size:11px;line-height:1.7;color:var(--muted)}
   .about .tele-note b{color:var(--txt);font-weight:600}
+  .about .ocr-note{margin:12px 0 0;font-size:11px;line-height:1.7;color:var(--muted);text-align:left}
+  .about .ocr-note b{color:var(--txt);font-weight:600}
   .about .tele-note .chk{margin-top:10px;padding-top:9px;border-top:1px solid var(--line-soft);font-size:11.5px}
   .chk.tele{font-size:11.5px;color:var(--muted)}
   .about .rights{margin:15px 0 0;font-size:10.5px;color:var(--muted);letter-spacing:.04em}
@@ -605,7 +607,9 @@
 
   /* 主栏里的经历做成案例卡：左竖线 + 序号 + 右上角 KPI */
   .cmain{counter-reset:case}
-  .cmain .entry.case{counter-increment:case}
+  .cmain .entry.case{counter-increment:case;margin-bottom:calc(var(--gap-entry) + var(--fill-e, 0px))}
+  .cmain .entry.case:last-child{margin-bottom:0}
+  .cmain .bl{gap:calc(var(--gap-bullet) + var(--fill-b, 0px))}
   .paper[data-crail="1"] .cmain .entry.case{padding:4px 0 6px 13px;border-left:2px solid var(--rail)}
   .paper[data-cnums="1"] .cmain .entry.case::before{
     content:counter(case, decimal-leading-zero);position:absolute;left:0;top:5px;transform:translateX(-100%);
@@ -663,6 +667,7 @@
   .qr svg{width:var(--qr-size, 42px);height:var(--qr-size, 42px);display:block;flex:none}
   .qr span{min-width:0;font-size:.82em;line-height:1.3;color:var(--muted-ink);white-space:nowrap}
   .qr span b{display:block;color:var(--ink);font-weight:650}
+  .qr-note{display:block}
   .paper[data-layout="card"] .fld-in,.paper[data-layout="card"] .chip-txt,.paper[data-layout="card"] .bl-in,
   .paper[data-layout="card"] .sum,.paper[data-layout="card"] .stat-l,.paper[data-layout="card"] .tg{text-wrap:pretty}
 
@@ -700,6 +705,47 @@
     border-radius:7px;padding:10px;font-family:ui-monospace,Menlo,monospace;font-size:11px;line-height:1.55
   }
   .sheet textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+  /* import: raw text on the left, the parse as a draggable tree on the right */
+  #isheet .sheet-in{width:min(1120px,100%);max-height:calc(100vh - 48px);overflow:auto}
+  .imp-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+  .imp-grid:has(.itree:not([hidden])){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+  .imp-grid:has(.itree:not([hidden])) textarea{height:min(62vh,560px)}
+  #itip{display:none}
+  .imp-grid:has(.itree:not([hidden])) ~ #itip{display:block}
+  .itree{height:min(62vh,560px);overflow:auto;background:var(--panel-2);border:1px solid var(--line);border-radius:7px;
+    padding:8px;font-size:11.5px;line-height:1.45;color:var(--txt)}
+  .itree[hidden]{display:none}
+  .it-head{padding:4px 6px 8px;border-bottom:1px solid var(--line-soft);margin-bottom:6px;color:var(--muted)}
+  .it-head b{color:var(--txt)}
+  .it-sum{margin-top:3px;font-size:11px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .it-sec{border:1px solid var(--line);border-radius:7px;margin:0 0 8px;background:var(--panel)}
+  .it-sh{display:flex;align-items:center;gap:4px;padding:5px 6px;border-bottom:1px solid var(--line-soft);cursor:grab}
+  .it-title{flex:1;min-width:0;font:inherit;font-weight:650;color:var(--txt);background:transparent;border:1px solid transparent;
+    border-radius:5px;padding:2px 4px}
+  .it-title:hover,.it-title:focus{border-color:var(--line);background:var(--panel-2);outline:none}
+  .it-ents{padding:4px 6px 6px;min-height:18px}
+  .it-ent{border-radius:5px;padding:3px 2px;cursor:grab}
+  .it-ent + .it-ent{border-top:1px dashed var(--line-soft)}
+  .it-eh{display:flex;align-items:flex-start;gap:4px}
+  .it-et{flex:1;min-width:0;font-weight:600}
+  .it-sec.it-chip .it-et{font-weight:400}
+  .it-bl{margin:2px 0 0 18px;padding:0;list-style:none}
+  .it-b{display:flex;align-items:flex-start;gap:4px;padding:1px 2px;border-radius:4px;cursor:grab;color:var(--muted)}
+  .it-b::before{content:"·";color:var(--muted)}
+  .it-bt{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .it-grip{color:var(--muted);font-size:10px;letter-spacing:-2px;padding:2px 3px 0 0;user-select:none}
+  .it-btn{flex:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:11px;line-height:1;
+    padding:3px 5px;border-radius:4px;cursor:pointer;opacity:.55}
+  .it-sh .it-btn{opacity:.8}
+  .it-btn:hover,.it-btn:focus-visible{opacity:1;background:var(--line-soft);color:var(--txt)}
+  .it-dragging{opacity:.35}
+  .it-over{outline:2px solid var(--accent);outline-offset:-1px}
+  .it-new{border:1px dashed var(--line);border-radius:7px;padding:10px;text-align:center;color:var(--muted)}
+  .it-new.it-over{background:var(--line-soft)}
+  @media (max-width:760px){
+    .imp-grid:has(.itree:not([hidden])){grid-template-columns:minmax(0,1fr)}
+    .imp-grid:has(.itree:not([hidden])) textarea{height:160px}
+  }
 
   .mobile-toggle{display:none}
 
@@ -778,8 +824,8 @@
         <button class="btn" id="imp-open" data-i18n="b.paste">粘贴文本导入</button>
         <button class="btn" id="imp-file" data-i18n="b.pickfile">选择文件</button>
       </div>
-      <input type="file" id="imp-input" accept=".pdf,.txt,.md,.markdown,.docx" hidden>
-      <p class="hint" id="imp-hint" data-i18n="h.import">支持 .pdf / .docx / .txt / .md，或直接粘贴文本。解析结果会先给你预览，导入前自动存一版备份。</p>
+      <input type="file" id="imp-input" accept=".pdf,.txt,.md,.markdown,.docx,.png,.jpg,.jpeg,.webp" hidden>
+      <p class="hint" id="imp-hint" data-i18n="h.import">支持 .pdf / .docx / .txt / .md 和图片（.png / .jpg），或直接粘贴文本。解析结果会先给你预览、可以拖拽调整，导入前自动存一版备份。</p>
     </div>
 
     <div class="grp">
@@ -809,6 +855,7 @@
         <label class="chk" style="margin-top:9px"><input type="checkbox" id="c-nums"> <span data-i18n="k.cnums">案例序号 01 / 02 / 03</span></label>
         <label class="chk" style="margin-top:9px"><input type="checkbox" id="c-rail"> <span data-i18n="k.crail">案例左侧竖线</span></label>
         <label class="chk" style="margin-top:9px"><input type="checkbox" id="c-tags"> <span data-i18n="k.ctags">要点开头的【小标题】画成色块</span></label>
+        <label class="chk" style="margin-top:9px"><input type="checkbox" id="c-fill"> <span data-i18n="k.cfill">主栏撑满到页底（空白均匀分给要点和经历之间）</span></label>
         <label class="chk" style="margin-top:9px"><input type="checkbox" id="c-qr"> <span data-i18n="k.cqr">侧栏底部放二维码（取自 LinkedIn / 网址）</span></label>
         <p class="hint" data-i18n="h.card">板块标题旁的 <b>⇆</b> 把整个板块挪到另一栏。抬头右上角可以加<b>定位语</b>、<b>副名</b>和<b>数字条</b>；主栏每段经历可以加一个 <b>KPI</b> 大数字。都留空就不会印出来。卡片版式按一页设计，内容多了先用「排满一页」收紧。</p>
       </div>
@@ -1048,7 +1095,7 @@
       <div class="tut-item"><b>逐段编辑</b><span>姓名、时间、城市、每条要点点开就改。要点里 <kbd>Enter</kbd> 新增一条，<kbd>Tab</kbd> 降成子要点、<kbd>⇧Tab</kbd> 退回，空条 <kbd>⌫</kbd> 删除，<kbd>⌘B</kbd> 加粗</span></div>
       <div class="tut-item"><b>标签板块</b><span>纸面底部的「＋ 标签板块」一点，加出语言 / 工具那种一行一条的板块：左边一个纯色标签框（底色七档可选），右边跟一行内容</span></div>
       <div class="tut-item"><b>复制要点</b><span>停在一条经历上，左侧工具里的「⧉」把这条经历的全部要点整段抄进剪贴板，粘到网申表单或对照 JD 用</span></div>
-      <div class="tut-item"><b>导入已有简历</b><span>上传 .pdf / .docx / .txt / .md，或粘贴文本，自动拆成板块、经历、要点；导入前会先给你预览</span></div>
+      <div class="tut-item"><b>导入已有简历</b><span>上传 .pdf / .docx / .txt / .md，或粘贴文本，自动拆成板块、经历、要点。双栏 PDF 按栏读；图片和扫描版 PDF 也能识别（在本机识别，不上传）。导入前先给你预览，板块、经历、要点都能拖着改归属</span></div>
       <div class="tut-item"><b>四级间距</b><span>板块、条目、要点、抬头留白各有滑杆，另有字号、行高、页边距</span></div>
       <div class="tut-item"><b>排满 N 页</b><span>内容超了自动收紧，不够自动撑开，正好落在一页或两页里</span></div>
       <div class="tut-item"><b>整段拖动</b><span>停在板块或条目左侧，按住六点手柄就能把整段拖去别处；每条要点右侧也有自己的手柄，可以在本条经历里随意换位置</span></div>
@@ -1083,6 +1130,7 @@
       <dt data-i18n="about.author">作者</dt><dd>Xujianghao　徐江昊</dd>
       <dt data-i18n="about.contact">问题反馈</dt><dd>xujianghao2026@gmail.com</dd>
     </dl>
+    <p class="ocr-note" data-i18n="about.ocr">导入<b>图片</b>或扫描版 PDF 时，要先从 cv-maker-amp.pages.dev 下载一次文字识别组件（约 9 MB），下载前会先问你。图片只在你的浏览器里识别，<b>不会上传</b>。</p>
     <div class="tele-note" id="tele-note" hidden>
       <p data-i18n="about.tele">本工具在<b>打开</b>和<b>离开</b>时各向作者的服务器上报一次，用于统计有多少人在用、
       每天有多少人、大致来自哪个国家、一次用多久。上报的全部内容就是：一个随机生成的匿名编号、本次停留的秒数
@@ -1100,8 +1148,12 @@
   <div class="sheet-in">
     <h2 data-i18n="imp.title">粘贴文本导入</h2>
     <p data-i18n="imp.p">把简历正文粘进来即可 —— PDF 里全选复制、Word 里全选复制、或任何纯文本都行。解析会尽量识别板块、经历和要点；<b>不认识的行会保留成要点，不会丢内容</b>。</p>
+    <div class="imp-grid">
     <textarea id="itext" spellcheck="false" data-i18n-attr="placeholder:imp.ph" placeholder="例如：&#10;&#10;张三&#10;13800138000  zhangsan@example.com&#10;&#10;教育经历&#10;某某大学    2020年09月 - 2024年07月&#10;市场营销 本科    北京&#10;&#10;实习经历&#10;某某公司    2024年07月 - 至今&#10;市场部实习生    上海&#10;• 负责……"></textarea>
+    <div id="itree" class="itree" hidden></div>
+    </div>
     <p class="hint" id="ipreview" style="margin:10px 0 0"></p>
+    <p class="hint" id="itip" style="margin:4px 0 0" data-i18n="imp.tip">右边是识别结果：拖动 ⋮⋮ 把板块、经历、要点挪到该去的地方；⇱ 升级成标题，↑ 并进上一条，× 删掉。改了左边文字再点「预览解析结果」会按文字重新识别。</p>
     <div class="btns" style="margin-top:12px">
       <button class="btn" id="iparse" data-i18n="b.iparse">预览解析结果</button>
       <button class="btn pri" id="iapply" disabled data-i18n="b.iapply">确认导入</button>
@@ -1220,7 +1272,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
                   centerPage:true, lang:"zh", telemetry:true, smartBreak:true, chip:"auto",
                   // 卡片版式的开关；经典版式完全不读它们
                   layout:"classic", sidePos:"left", photoRatio:"5/6",
-                  cardToc:true, cardNums:true, cardRail:true, cardTags:true, cardQR:true,
+                  cardToc:true, cardNums:true, cardRail:true, cardTags:true, cardQR:true, cardFill:true,
                   // 第一次打开时跟随浏览器语言；之后以用户自己的选择为准
                   ui: /^zh\b/i.test(navigator.language || "") ? "zh" : "en"};
 
@@ -1333,7 +1385,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     "＋ 新板块":"+ Section", "＋ 标签板块":"+ Label section", "＋ 新条目":"+ Entry", "＋ 新的一行":"+ Row",
     "侧栏宽度":"Sidebar width", "侧栏字号":"Sidebar text size", "两栏间距":"Column gap", "数字条上下留白":"Stats bar spacing",
     "定位语字号":"Tagline size", "数字条字号":"Stat size", "KPI 字号":"KPI size",
-    "载入前备份 {0}":"Before load {0}",
+    "载入前备份 {0}":"Before load {0}", "二维码说明":"QR caption",
     "已从 {0} 载入草稿，版本列表没动；原来的草稿存成了「{1}」。":"Loaded the draft from {0}; your versions are untouched, and the previous draft is saved as “{1}”.",
     "＋ 矩阵板块":"+ Matrix section", "职能覆盖":"Coverage", "公司 A":"Company A", "公司 B":"Company B",
     "活动 / 展会":"Events", "内容 / 社媒":"Content / social", "一行一个职能，右边用彩色圆点标出在哪段经历里做过":"One row per skill, with coloured dots marking where you did it",
@@ -1403,6 +1455,26 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     "英文":"an English", "中文":"a Chinese",
     "正在读取 {0}…":"Reading {0}…",
     "已读取 {0}，请在弹窗里核对解析结果。":"Read {0} — check the parse result in the dialog.",
+    "只支持 .pdf / .docx / .txt / .md 和图片":"Only .pdf / .docx / .txt / .md and images are supported",
+    "按左边的文字重新识别，右边拖拽调整过的结构会丢掉。继续？":"Re-parse from the text on the left? The changes you dragged into the tree will be lost.",
+    "新板块":"New section", "板块名":"Section name", "标签":"Tags", "经历":"Entries", "（无标题）":"(untitled)",
+    "切换板块类型：经历（标题 + 要点）/ 标签（一行一条）":"Switch section type: entries (title + bullets) / tags (one line each)",
+    "删掉这个板块":"Delete this section", "并到上一条经历里":"Merge into the entry above",
+    "把这一行升为板块名，后面的条目都归它":"Make this line a section heading; the entries below move under it",
+    "删掉这一条":"Delete this entry", "升为一条经历的标题":"Make this the title of a new entry", "删掉这条要点":"Delete this bullet",
+    "＋ 拖到这里，新建一个板块":"＋ Drop here to start a new section",
+    "这一页是图片，需要先下载文字识别组件（约 9 MB，来自 cv-maker-amp.pages.dev，只下载一次）才能读出文字。图片本身只在你的浏览器里识别，不会上传。继续？":
+      "This page is an image. Reading it needs the text-recognition engine (about 9 MB from cv-maker-amp.pages.dev, downloaded once). The image itself is recognised in your browser and never uploaded. Continue?",
+    "没有下载文字识别组件":"The text-recognition engine was not downloaded",
+    "文字识别组件下载失败，检查一下网络":"Could not download the text-recognition engine — check your connection",
+    "正在下载文字识别组件…":"Downloading the text-recognition engine…",
+    "正在准备文字识别：{0}%":"Preparing text recognition: {0}%",
+    "正在识别{0}里的文字…":"Recognising the text in {0}…",
+    "图片":"the image", "第 {0} 页":"page {0}", "图片里没认出文字":"No text was recognised in the image",
+    "这是图片，文字是识别出来的，可能有错字，导入前请对照原图核对。":"This was an image: the text was recognised and may contain typos — check it against the original before importing.",
+    "有 {0} 页是图片{1}，文字是识别出来的，可能有错字，导入前请对照原文核对。":"{0} page(s) were images{1}; their text was recognised and may contain typos — check against the original before importing.",
+    "或字体无法直接读取":" or used fonts without readable text",
+    "这份 PDF 里没认出文字":"No text was found in this PDF",
     "读不了这个文件：{0}。可以改用「粘贴文本导入」：在原文件里全选复制，再粘进来。":
       "Could not read this file: {0}. Try “Paste text” instead — select all in the original and paste it here.",
     "只支持 .pdf / .docx / .txt / .md":"Only .pdf / .docx / .txt / .md are supported",
@@ -1476,7 +1548,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     "ui.guide":"Guide", "ui.about":"About",
 
     "g.import":"IMPORT", "b.paste":"Paste text", "b.pickfile":"Choose file",
-    "h.import":"Takes .pdf / .docx / .txt / .md, or plain pasted text. You get a preview of the parse first, and a backup version is stored before anything is replaced.",
+    "h.import":"Takes .pdf / .docx / .txt / .md and images (.png / .jpg), or plain pasted text. You get a preview of the parse first that you can drag into shape, and a backup version is stored before anything is replaced.",
 
     "g.versions":"VERSIONS", "b.vnew":"Save as new version", "b.vupdate":"Update this version",
     "h.versions":"Keep one version per employer: click “Save as new version”, name it, then click the name to switch back. Click “Update this version” before switching away, or the edits stay only in the current draft.",
@@ -1489,6 +1561,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     "s.sidepos":"Sidebar side", "b.sleft":"Left", "b.sright":"Right",
     "k.ctoc":"Contents row (clickable in the PDF)", "k.cnums":"Case numbers 01 / 02 / 03",
     "k.crail":"Rule down the left of each case", "k.ctags":"Turn 【lead-ins】 into tags",
+    "k.cfill":"Stretch the main column to the foot of the page (spare space shared between bullets and entries)",
     "k.cqr":"QR codes at the foot of the sidebar (from LinkedIn / web contacts)",
     "h.card":"The <b>⇆</b> beside a section title moves it to the other column. The header’s top-right buttons add a <b>tagline</b>, an <b>alt name</b> and a <b>stats bar</b>; each main-column entry can take one <b>KPI</b>. Anything left empty never prints. Cards are designed for one page — use “Fit to one page” if it runs over.",
     "s.pratio":"Photo ratio", "b.r23":"2:3 half",
@@ -1539,7 +1612,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       '<div class="tut-item"><b>Edit in place</b><span>Name, dates, city, every bullet — click and type. <kbd>Enter</kbd> adds a bullet, <kbd>Tab</kbd> makes it a sub-bullet and <kbd>⇧Tab</kbd> takes it back, <kbd>⌫</kbd> on an empty one deletes it, <kbd>⌘B</kbd> bolds</span></div>' +
       '<div class="tut-item"><b>Label sections</b><span>+ Label section at the foot of the sheet adds the languages / tools kind of block: a solid label box on the left (seven colours), one line of content on the right</span></div>' +
       '<div class="tut-item"><b>Copy the bullets</b><span>Hover an entry and hit the copy key in its toolbar to put every bullet of that entry on the clipboard, ready to paste into an application form</span></div>' +
-      '<div class="tut-item"><b>Import a resume</b><span>Upload .pdf / .docx / .txt / .md, or paste text; it is split into sections, entries and bullets, with a preview before anything changes</span></div>' +
+      '<div class="tut-item"><b>Import a resume</b><span>Upload .pdf / .docx / .txt / .md, or paste text; it is split into sections, entries and bullets. Two-column PDFs are read column by column; images and scanned PDFs are recognised too, inside your browser. The preview lets you drag sections, entries and bullets to where they belong before anything changes</span></div>' +
       '<div class="tut-item"><b>Four spacing levels</b><span>Sections, entries, bullets and header space each get a slider, plus size, leading and margins</span></div>' +
       '<div class="tut-item"><b>Fill N pages</b><span>Too much tightens, too little opens up, landing exactly on one page or two</span></div>' +
       '<div class="tut-item"><b>Drag to reorder</b><span>Hover to the left of a section or entry and hold the six-dot handle to move the whole block; every bullet has its own handle on the right for reordering within its entry</span></div>' +
@@ -1551,11 +1624,13 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       '<div class="tut-item"><b>Backup & print</b><span>Draft and every version export into a single .json; A4 PDF in one click</span></div>',
     "b.start":"Start",
 
+    "about.ocr":"Importing an <b>image</b> or a scanned PDF first downloads a text-recognition engine (about 9 MB) from cv-maker-amp.pages.dev, once, after asking you. The image is read inside your browser and <b>never uploaded</b>.",
     "about.zh":"Resume layout tool", "about.author":"Author", "about.contact":"Feedback",
     "about.tele":"This tool reports once when it <b>opens</b> and once when you <b>leave</b>, to count how many people use it, how many on a given day, roughly which country they are in, and how long a session runs. Everything it sends is: one randomly generated anonymous id and the number of seconds this session lasted (the country is what the server itself sees, not something sent from here). <b>No device information, and not a byte of your resume.</b>",
     "k.tele":"Allow anonymous usage stats", "b.close":"Close",
 
     "imp.title":"Paste text to import",
+    "imp.tip":"On the right is what was recognised: drag ⋮⋮ to move sections, entries and bullets where they belong; ⇱ promotes a line to a heading, ↑ merges into the entry above, × deletes. Edit the text and click “Preview the parse” to re-parse from the text.",
     "imp.p":"Paste the body of your resume — select-all from a PDF, from Word, or any plain text. The parser recognises sections, entries and bullets as best it can; <b>lines it cannot place are kept as bullets, so nothing is lost</b>.",
     "imp.ph":"For example:\n\nJane Doe\n+1 555 0100  jane@example.com\n\nEDUCATION\nSome University    Sep 2020 - Jul 2024\nBSc Marketing    London\n\nEXPERIENCE\nSome Company    Jul 2024 - Present\nMarketing intern    Berlin\n• Led …",
     "b.iparse":"Preview the parse", "b.iapply":"Import", "b.cancel":"Cancel",
@@ -1595,6 +1670,9 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
      不由这里上报。没有设备信息，没有简历的任何字节，也不写日志。
      「关于」卡片里的开关一关就彻底不发；HIT_URL 留空则整个功能不存在。 */
   var HIT_URL = "https://cv-maker-counter.xujianghao02.workers.dev";
+  // 「…/cv-maker.html#cvtest」：回归测试用（tests/import）。这种打开方式不发任何统计，
+  // 只把导入解析的几个函数挂到 window.CVImport 上让测试页调用
+  var CV_TEST = /(^|[#&])cvtest\b/.test(location.hash);
   var SID = "s" + Math.random().toString(36).slice(2, 10);
 
   // 匿名编号：纯随机，只用来把同一天里的重复打开算成一个人
@@ -1611,7 +1689,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   }
 
   function statSend(kind, secs, first){
-    if(!HIT_URL) return;
+    if(!HIT_URL || CV_TEST) return;
     if(S.opts.telemetry === false) return;
     if(kind === "close" && !secs) return;   // 一秒都没停留过，没必要占一行
     var body = JSON.stringify({uid:anonId(), sid:SID, kind:kind, secs:secs, first:first});
@@ -1768,7 +1846,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   }
 
   // 英法文板块名按词判断，所以「LANGUES, COMPÉTENCES ET OUTILS」「Awards & Interests」这类组合也认
-  var SEC_KW = ("education educational academic background work professional experience experiences internship internships employment " +
+  var SEC_KW = ("side coverage education educational academic background work professional experience experiences internship internships employment " +
     "project projects skill skills technical core certification certifications certificate certificates award awards honor honors " +
     "honour honours language languages activities activity leadership volunteer volunteering publication publications summary profile " +
     "objective interest interests additional information extracurricular research coursework reference references contact other others " +
@@ -1820,7 +1898,18 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       return n.length === 1 ? n : c;
     });
   }
+  function fuzzySec(s){
+    if(s.length < 3 || !/^[一-龥]+$/.test(s) || SEC_WORDS.indexOf(s) >= 0) return "";
+    for(var k = 0; k < SEC_WORDS.length; k++){
+      var w = SEC_WORDS[k];
+      if(w.length !== s.length + 1) continue;
+      for(var i = 0, j = 0; i < w.length && j < s.length; i++) if(w[i] === s[j]) j++;
+      if(j === s.length) return w;
+    }
+    return "";
+  }
   function isSection(l){
+    if(/^#{1,3}\s+\S/.test(l)) return true;          // Markdown「## 板块名」
     if(matchDate(l) || RE.email.test(l) || RE.url.test(l)) return false;
     // Latin headings: strip decoration, then every word has to be a heading word
     var en = l.replace(/[■◆●▍▎_|｜\[\]【】:：]/g," ").replace(/\s+/g," ").trim();
@@ -1828,14 +1917,19 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     var s = l.replace(/[\s:：|｜/【】\[\]■◆●▍▎_—-]/g,"");
     if(!s || s.length > 14 || /\d/.test(s)) return false;
     if(SEC_WORDS.indexOf(s) >= 0) return true;
+    // OCR sometimes drops one character of a heading: 「教育 历」 is still 教育经历
+    if(fuzzySec(s)) return true;
     // 「XX经历」「XX与XX实践」这类构词，覆盖词表之外的自定义板块名
+    if(s.length > 10 || /[\/／]/.test(l)) return false;   // 「单文件网页简历排版工具」「数据 / 工具」是正文
     return /^[一-龥A-Za-z]{1,10}(经历|经验|背景|能力|技能|证书|奖项|奖励|荣誉|评价|简介|介绍|概况|活动|项目|实践|服务|成果|作品|论文|专利|培训|竞赛|资格|认证|特长|兴趣|爱好|优势|语言|工具|信息|意向|目标)$/.test(s);
   }
   function isChipSection(title){
     return CHIP_WORDS.test(title) || CHIP_EN.test(title.toUpperCase());
   }
   function sectionTitle(l){
-    return l.replace(/[【】\[\]■◆●▍▎:：]/g,"").replace(/\s+/g," ").trim();
+    var fz = fuzzySec(l.replace(/[\s:：|｜/【】\[\]■◆●▍▎_—-]/g,""));
+    if(fz) return fz;
+    return l.replace(/^#{1,3}\s+/, "").replace(/[【】\[\]■◆●▍▎:：]/g,"").replace(/\s+/g," ").trim();
   }
   function detectLang(text){
     var cjk = (String(text).match(/[㐀-鿿]/g) || []).length;
@@ -1911,13 +2005,31 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     // a long prose line is the self-summary, not twenty little "addresses"
     var summary = [];
     function addSummary(t){ if(t) summary.push(t); }
+    // 数字条：一行全是「19 ⇥ 600+ ⇥ 50→90%」，下面一两行是同样多格的说明
+    var NUM_CELL = /^([<>≈~约]?\s?\d[\d,.\s]*(?:\s?[→\-–~]\s?\d[\d,.\s]*)?)\s*([+%＋％场次个万千kKM倍x×]*)$/;
+    head = head.filter(function(l){ return !/^(?:On this page|本页案例|Sur cette page)(?=\s|$)/i.test(l.trim()); });
+    for(var hi = 0; hi < head.length; hi++){
+      var cells = head[hi].trim().split(/\t+/);
+      if(cells.length < 2 || !cells.every(function(c){ return NUM_CELL.test(c.trim()); })) continue;
+      var stats = cells.map(function(c){ var m = c.trim().match(NUM_CELL); return {num: esc(m[1].trim()), unit: esc(m[2]), label:""}; });
+      var used = 1;
+      for(var k = 1; k <= 2 && hi + k < head.length; k++){
+        var lc = head[hi + k].trim().split(/\t+/);
+        if(lc.length !== cells.length || RE.email.test(head[hi + k]) || RE.url.test(head[hi + k])) break;
+        lc.forEach(function(c, ci){ stats[ci].label = stats[ci].label ? stats[ci].label + " · " + esc(c.trim()) : esc(c.trim()); });
+        used++;
+      }
+      out.header.stats = stats;
+      head.splice(hi, used);
+      break;
+    }
     head.forEach(function(raw){
       var l = raw.replace(RE.bullet, "").trim();
       var hasContact = RE.email.test(l) || RE.url.test(l) || RE.phone.test(l);
       if(!hasContact && isProse(l)){ addSummary(l); return; }
       // the whole line is a name — "Anna Li  Zhiyao" / "林 知 遥" must not be cut at the wide gap
       if(!out.header.name && !hasContact && isName(l)){ out.header.name = cleanName(l); return; }
-      var chunks = l.split(/\s{2,}|\t+|[｜|•]|\s·\s|\s+(?=(?:tel|phone|mobile|e-?mail|电话|手机|邮箱|微信)\s*[.:：])/i).map(function(c){ return c.trim(); }).filter(Boolean);
+      var chunks = l.split(/\s{2,}|\t+|[｜|•]|\s·\s|\s+(?=(?:https?:\/\/|www\.|linkedin\.com|github\.com))|\s+(?=(?:tel|phone|mobile|e-?mail|电话|手机|邮箱|微信)\s*[.:：])/i).map(function(c){ return c.trim(); }).filter(Boolean);
       chunks.forEach(function(c){
         var m;
         if(CONTACT_LABEL_ONLY.test(c) || PLACEHOLDER.test(c)) return;          // "Email:" 本身不是一条联系方式
@@ -1966,11 +2078,47 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       return l && !isSection(l) && !(RE.bullet.test(l) || RE.tag.test(l)) && matchDate(l);
     }
     var awaitDate = false;   // 上一行是单独一行的单位名，这一行该带日期来认领它
+    var metric = null;       // 卡片版式里标题右侧的数字徽章「1,200+ / leads per event」
+    var glyphSeen = body.some(function(l){ return RE.bullet.test(l.trim()) || RE.tag.test(l.trim()) || /^\S{2,24}\t.{30,}/.test(l.trim()); });
+    var METRIC_TAIL = /\t\s*([<>≈~约]?\s?\d[\d,.]*\s*(?:[+%＋％x×]|万|千|k|K|M|pt|pp)*)\s*$/;
+    var GPA_RE = /GPA|绩点|排名|均分|学分|荣誉学位|moyenne|\brank\b/i;
+    // 能当标题行的短行：不是要点、不是一整句、不带日期
+    // 「Field marketing ⇥ Ran 12 regional events…」：左边一个短标签、右边一整句 —— 是带标签的要点
+    function tagBullet(l){
+      var m = l.match(/^([^\t]{2,24})\t+([^\t]{30,})$/);
+      if(!m || matchDate(m[1]) || m[1].trim().split(/\s+/).length > 4 || RE.email.test(l)) return null;
+      return isProse(m[2]) || /[.。!！%]$/.test(m[2].trim()) ? m : null;
+    }
+    function titleish(l){
+      l = l && l.trim();
+      return !!l && !isSection(l) && !RE.bullet.test(l) && !RE.tag.test(l) && (!matchDate(l) || GPA_RE.test(l)) &&
+             l.replace(/\t/g, " ").length <= 90 && !isProse(l.split("\t")[0]) && !tagBullet(l);
+    }
+    function addNote(t){ en.note = en.note ? en.note + " · " + esc(t) : esc(t); }
+    function takeMetric(s){
+      var m = s.match(METRIC_TAIL);
+      if(!m) return s;
+      metric = {v:m[1].replace(/\s+/g, ""), cap:"", en:null};
+      return s.slice(0, m.index);
+    }
+    function settleMetric(){
+      if(metric && metric.en) metric.en.note = esc(metric.v + (metric.cap ? " " + metric.cap : "")) + (metric.en.note ? " · " + metric.en.note : "");
+      metric = null;
+    }
     var inSummary = false;
 
+    // 板块名都是全大写（EDUCATION / EXPERIENCE）的简历里，另一行单独的全大写短语
+    // （SIDE PROJECTS、MARKETING COVERAGE）也是板块名，哪怕它不在词表里
+    var CAPS = /^[A-ZÀ-ÝŒ][A-ZÀ-ÝŒ&'’ \-]{3,40}$/;
+    var capsHeads = body.filter(function(x){ x = x.trim(); return isSection(x) && CAPS.test(x); }).length;
+    function capsHead(x){
+      if(capsHeads < 2 || !CAPS.test(x)) return false;
+      var w = x.split(/\s+/).filter(function(t){ return t !== "&"; });
+      return w.length <= 4 && (w.length >= 2 || x.length >= 6);
+    }
     body.forEach(function(raw, idx){
       var l = raw.trim();
-      if(isSection(l)){
+      if(isSection(l) || capsHead(l)){
         var title = sectionTitle(l);
         inSummary = SUMMARY_SEC.test(title);
         if(!inSummary) newSection(title);
@@ -1994,12 +2142,20 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 
       if(dm && !isBullet){
         var date = fullDate(clean, dm), shown = esc(date.replace(/\s+/g, " "));
-        var rest = clean.replace(date, " ").replace(/\s{2,}/g," ").trim().replace(/^[|｜,，\-–—&]+|[|｜,，\-–—&]+$/g,"").trim();
+        var rest = clean.replace(date, " ").replace(/ {2,}/g," ").trim().replace(/^[|｜,，\-–—&·•・]+|[|｜,，\-–—&·•・]+$/g,"").trim();
+        // 「2024.05 – Present · Berlin ⇥ leads per event」：制表符后面是数字徽章的说明
+        if(metric && metric.en === en && rest.indexOf("\t") >= 0){
+          var cells = rest.split(/\t+/);
+          rest = cells.shift().trim();
+          if(!metric.cap) metric.cap = cells.join(" ").trim();
+        }
+        rest = rest.replace(/\s+/g, " ");
         if(awaitDate){                                                   // 单位名 + 下一行「职位  日期」
           awaitDate = false;
           en.date = shown;
-          if(rest && !en.place && isPlace(rest, true)) en.place = esc(rest);        // 「Lyon, France | 2025 – présent」
-          else if(rest){ var r = splitTail(rest); en.sub = esc(r[0]); if(r[1] && !en.place) en.place = esc(r[1]); }
+          if(rest && !en.place && (isPlace(rest, true) || (en.sub && isPlace(rest)) ||
+              (cjkCount(rest) === rest.length && rest.length <= 4 && !/[生员师理长官监总]$/.test(rest)))) en.place = esc(rest);   // 「Lyon, France | 2025 – présent」
+          else if(rest){ var r = splitTail(rest); en.sub = en.sub ? en.sub + " · " + esc(r[0]) : esc(r[0]); if(r[1] && !en.place) en.place = esc(r[1]); }
           return;
         }
         if(!rest && en && !en.date){ en.date = shown; return; }        // a lone date line
@@ -2008,23 +2164,47 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         if(p[1]) en.place = esc(p[1]);
         return;
       }
+      // 单位名和日期之间夹着的一两行：学位 / 职位、GPA、或数字徽章的说明
+      if(awaitDate && !isBullet && titleish(clean)){
+        if(metric && metric.en === en && !metric.cap && /^[a-z]/.test(clean)) metric.cap = clean;
+        else if(GPA_RE.test(clean)) addNote(clean);
+        else if(!en.sub){ var u = splitTail(clean); en.sub = esc(u[0]); if(u[1] && !en.place) en.place = esc(u[1]); }
+        else en.sub += " · " + esc(clean);
+        return;
+      }
       awaitDate = false;
       // 单位名独占一行、日期在下一行 —— 最常见的英文版式，也是中文模板里的「单位  城市 / 职位  日期」。
       // 但上一条经历有日期、还缺副标题时，这一行是它的副标题（「单位 ⇥ 日期 / 学位 ⇥ 城市」版式），不能抢去当下一条的单位
       var fillsSub = en && en.date && !en.sub && !en.note && !en.bullets.length;
-      if(!isBullet && !fillsSub && isDateLine(body[idx + 1] && body[idx + 1].trim()) &&
-         clean.replace(/\s+/g, " ").length <= 80 && !/[。.;；，,]$/.test(clean)){
-        var o = splitTail(clean);
+      var n1 = body[idx + 1], n2 = body[idx + 2], n3 = body[idx + 3];
+      // 再往下看一两行：「学校 / 学位 / 日期」三行一组也是一条经历的抬头
+      var deep = !en || (en.date && !en.bullets.length) || glyphSeen;
+      var ahead = isDateLine(n1 && n1.trim()) ? 1 :
+                  deep && titleish(n1) && isDateLine(n2 && n2.trim()) ? 2 :
+                  deep && titleish(n1) && titleish(n2) && isDateLine(n3 && n3.trim()) ? 3 : 0;
+      if(!isBullet && !fillsSub && ahead && (ahead === 1 || titleish(clean.replace(/\t[^\t]*$/, ""))) &&
+         clean.replace(/\s+/g, " ").length <= 90 && !/[。.;；，,]$/.test(clean)){
+        settleMetric();
+        var o0 = takeMetric(clean), oc = o0.split(/\t+/);
+        // 「Acme ｜ Brand ⇥ Marketing Intern, APAC」：两格就是「单位 ⇥ 职位/地点」
+        var o = oc.length === 2 && oc[1].trim().length <= 60 ? [oc[0].trim(), oc[1].trim()] : splitTail(o0);
         newEntry(o[0], "");
-        if(o[1]) en.place = esc(o[1]);
+        if(metric) metric.en = en;
+        // 「Acme ⇥ Trade Marketing Intern」：制表符后面不像地名，就是职位
+        if(o[1] && isPlace(o[1])) en.place = esc(o[1]);
+        else if(o[1]) en.sub = esc(o[1]);
         awaitDate = true;
         return;
+      }
+      var tm = !isBullet && tagBullet(clean);
+      if(tm){
+        addBullet("【" + tm[1].trim() + "】" + tm[2].trim()); return;
       }
       if(isBullet){ addBullet(clean); return; }
       if(en && en.sub && !en.note && !en.bullets.length && /GPA|绩点|排名|均分|学分|荣誉学位|moyenne/i.test(clean)){
         en.note = esc(clean); return;                                   // GPA / rank belongs on the note line
       }
-      if(en && !en.sub && !en.bullets.length){                          // the line under the title
+      if(en && !en.sub && !en.bullets.length && !isProse(clean.split("\t")[0])){   // the line under the title
         var q = splitTail(clean);
         en.sub = esc(q[0]);
         if(q[1] && !en.place) en.place = esc(q[1]);
@@ -2036,6 +2216,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       addBullet(clean);                                                 // never drop a line
     });
 
+    settleMetric();
     if(summary.length) out.header.summary = esc(summary.reduce(joinText, ""));
     out.sections = out.sections.filter(function(s){ return s.entries.length; });
     if(!out.sections.length) return null;
@@ -2052,106 +2233,646 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
              d.sections.length, e, b, strip(d.header.name), d.header.contacts.length);
   }
 
-  /* ---------- PDF ----------
+  /* ---------- PDF / image → text ----------
      pdf.js is inlined below this script, worker included, so it runs entirely on
-     the main thread — no network, no blob worker (which a strict CSP would block). */
+     the main thread — no network, no blob worker (which a strict CSP would block).
+     Every text piece comes back with its position on the page; layoutLines() rebuilds
+     reading order from that geometry alone. OCR words go through the very same code,
+     so a resume exported as a picture gets the same column / heading handling. */
   var PDF_MARK = /^\s*([•·・●○◆■▪*\-–—>]|[【「『\[〔]|\d{1,2}[.、)]\s)/;
   var PDF_END  = /[。！？；;：:]\s*$/;
   var PDF_LABEL = /^[A-Za-zÀ-ÿ&/ ]{2,30}:\s|^[㐀-鿿A-Za-z/&]{2,8}：/;
+  var CJK_CH = /[㐀-鿿豈-﫿]/;
+  var GLYPH_ONLY = /^[•·・●○◆■▪*\-–—>\s]+$/;
 
-  function pdfPageLines(tc){
-    var rows = [];
-    tc.items.forEach(function(it){
-      if(it.str === "") return;
-      var tr = it.transform, x = tr[4], y = tr[5], h = Math.abs(tr[3]) || 10, row = null;
-      for(var i = 0; i < rows.length; i++){
-        if(Math.abs(rows[i].y - y) <= Math.max(2, h * 0.5)){ row = rows[i]; break; }
+  // Tracked-out capitals arrive as "E D U C AT I O N" or "S I D E P R O J E C T S":
+  // the word break is gone, so the letters are glued back and re-split on known words.
+  var HEAD_EXTRA = ("side projects project marketing coverage contact contacts details detail summary profile about me objective " +
+    "personal info information key highlights highlight selected achievements achievement additional tools tool technical " +
+    "leadership involvement extracurricular activities activity volunteer volunteering research publications awards award " +
+    "honors honours certifications certification courses coursework relevant work professional employment history " +
+    "experience experiences education skills skill languages language interests hobbies references portfolio core " +
+    "competencies strengths expertise academic background training internships internship career highlights featured " +
+    "my at a glance compétences expériences expérience formation langues centres d intérêt projets outils personnels " +
+    "personnel professionnelle professionnelles professionnels expertise associatif engagements").split(" ");
+  var headDict = null;
+  function segWords(lc){
+    if(!headDict){
+      headDict = {};
+      SEC_KW.concat(HEAD_EXTRA).forEach(function(w){ if(w) headDict[w.toLowerCase()] = 1; });
+    }
+    var best = [[]];                       // best[i]: fewest-word split of lc[0..i)
+    for(var i = 1; i <= lc.length; i++){
+      best[i] = null;
+      for(var j = Math.max(0, i - 16); j < i; j++){
+        if(best[j] && headDict[lc.slice(j, i)] && (!best[i] || best[j].length + 1 < best[i].length))
+          best[i] = best[j].concat(lc.slice(j, i));
       }
-      if(!row){ row = {y:y, h:h, parts:[]}; rows.push(row); }
-      row.parts.push({x:x, w:it.width || 0, s:it.str, blank:!it.str.trim()});
+    }
+    return best[lc.length];
+  }
+  function untrack(s){
+    var t = s.trim();
+    if(!/^[A-ZÀ-ÝŒ]{1,2}(?: [A-ZÀ-ÝŒ&]{1,2}){3,}$/.test(t)) return null;
+    return t.split(/\s*&\s*/).map(function(chunk){
+      var word = chunk.replace(/\s+/g, "");
+      var seg = segWords(word.toLowerCase());
+      return seg ? seg.join(" ").toUpperCase() : word;
+    }).join(" & ");
+  }
+
+  // "— 2 0 2 7 届 校 园 招 聘 · M A R K E T I N G": glue the single-character runs back
+  function untrackMixed(s){
+    var tok = s.split(" ");
+    if(tok.length < 6) return s;
+    var single = tok.filter(function(t){ return t.length === 1 && /[0-9A-Za-zÀ-ÿ㐀-鿿]/.test(t); }).length;
+    if(single / tok.length < 0.7) return s;
+    var out = "";
+    tok.forEach(function(t, i){
+      var prev = tok[i - 1];
+      var glue = prev && prev.length === 1 && t.length === 1 && /[0-9A-Za-zÀ-ÿ㐀-鿿]/.test(prev) && /[0-9A-Za-zÀ-ÿ㐀-鿿]/.test(t);
+      out += (i && !glue ? " " : "") + t;
     });
-    rows.sort(function(a,b){ return b.y - a.y; });
-    return rows.map(function(r){
-      r.parts.sort(function(a,b){ return a.x - b.x; });
-      var out = "", prevEnd = null, startX = null;
-      var CJK = /[㐀-鿿豈-﫿]/;
-      // a gap between two Chinese characters is letter-spacing, not a word break —
-      // "教 育 经 历" would otherwise never match a section name
-      function sep(gapWide, nextChar){
-        var prevChar = out.slice(-1);
-        if(gapWide) return "\t";
-        if(CJK.test(prevChar) && CJK.test(nextChar)) return "";
-        return " ";
+    return out;
+  }
+
+  // items: {s, x, y (baseline, from the top), w, h}. Returns rows top→bottom.
+  function rowsOf(items){
+    items = items.filter(function(it){ return it.s !== ""; })
+                 .sort(function(a,b){ return a.y - b.y || a.x - b.x; });
+    var rows = [], byLine = {};
+    items.forEach(function(it){
+      var row = null;
+      // OCR words already know their line; geometry guessing would only merge neighbours
+      if(it.ln != null){
+        row = byLine[it.ln];
+        if(!row){ row = byLine[it.ln] = {y:it.y, h:it.h, parts:[]}; rows.push(row); }
+        row.parts.push({x:it.x, w:it.w, s:it.s, h:it.h, blank:false, o:true, bar:it.bar});
+        return;
       }
-      var textX = null;   // where the words start, after any bullet glyph
-      r.parts.forEach(function(p){
-        // pdf.js emits a column gap as its own blank item whose width IS the gap
-        if(p.blank){ out += (p.w > r.h * 0.9 ? "\t" : " "); prevEnd = p.x + p.w; return; }
-        if(prevEnd !== null){
-          var gap = p.x - prevEnd;
-          if(gap > r.h * 0.22) out += sep(gap > r.h * 0.9, p.s.charAt(0));
-        }
-        if(startX === null) startX = p.x;
-        if(textX === null && !/^[•·・●○◆■▪*\-–—>\s]+$/.test(p.s)) textX = p.x;
-        out += p.s; prevEnd = p.x + p.w;
+      for(var i = rows.length - 1; i >= 0 && i >= rows.length - 4; i--){
+        var R = rows[i];
+        if(Math.abs(R.y - it.y) <= Math.max(2, Math.min(R.h, it.h) * 0.5) ||
+           // a raised small "+" / "%" / footnote mark rides on the bigger text it belongs to
+           (it.h < R.h * 0.8 && it.y <= R.y + R.h * 0.25 && it.y >= R.y - R.h * 0.9) ||
+           (R.h < it.h * 0.8 && R.y <= it.y + it.h * 0.25 && R.y >= it.y - it.h * 0.9)){ row = R; break; }
+      }
+      if(!row){ row = {y:it.y, h:it.h, parts:[]}; rows.push(row); }
+      if(!/^\s*$/.test(it.s) && it.h > row.h){ row.h = it.h; row.y = it.y; }
+      row.parts.push({x:it.x, w:it.w, s:it.s, h:it.h, f:it.f, blank:!it.s.trim()});
+    });
+    rows.sort(function(a,b){ return a.y - b.y; });
+    // OCR splits a line at a wide gap ("公司 ……… 上海"); pieces on one baseline go back together
+    if(Object.keys(byLine).length){
+      var merged = [];
+      rows.forEach(function(r){
+        var m = merged[merged.length - 1];
+        if(m && Math.abs(m.y - r.y) <= Math.min(m.h, r.h) * 0.35){ m.parts = m.parts.concat(r.parts); m.h = Math.max(m.h, r.h); }
+        else merged.push(r);
       });
-      out = out.replace(/[ \t]+$/,"").replace(/^\s+/,"");
-      // "•<tab>text": the gap after a bullet glyph is its hanging indent, not a column —
-      // left as a tab it makes the line look "structured" and its wrapped tail never rejoins
-      out = out.replace(/^([•·・●○◆■▪*\-–—>])[ \t]+/, "$1 ");
-      // A tracked-out heading arrives as "教 育 经 历" — every run is one character.
-      // Only that exact shape gets closed up; "市场营销 本科 商学院" is left alone.
-      if(/^[㐀-鿿](?: [㐀-鿿])+$/.test(out)) out = out.replace(/ /g, "");
-      return {text: out, x: startX, tx: textX === null ? startX : textX};
-    }).filter(function(l){ return l.text.trim() !== ""; });
+      rows = merged;
+    }
+    rows.forEach(function(r){
+      r.parts.sort(function(a,b){ return a.x - b.x; });
+      // a free-standing zero-padded "01 / 02" beside an entry is a page decoration
+      r.parts = r.parts.filter(function(p, i){
+        if(!/^0[1-9]$/.test(p.s.trim())) return true;
+        var a = r.parts[i - 1], b = r.parts[i + 1];
+        var gapA = !a || a.blank || p.x - (a.x + a.w) > p.h * 0.5;
+        var gapB = !b || b.blank || b.x - (p.x + p.w) > p.h * 0.5;
+        return !(gapA && gapB);
+      });
+    });
+    return rows.filter(function(r){ return r.parts.some(function(p){ return !p.blank; }); });
+  }
+
+  // Find a clean vertical gutter that runs down a tall stretch of rows and has real,
+  // independent text on both sides — a sidebar layout. A date column that only ever
+  // sits on the same line as its entry title, or a "label ⇥ value" table, is not one.
+  function splitColumns(rows, pageH, depth){
+    if(depth > 4 || rows.length < 6) return [rows];
+    var solid = function(p){ return !p.blank; };
+    var minX = Infinity, maxX = -Infinity;
+    rows.forEach(function(r){ r.parts.filter(solid).forEach(function(p){
+      minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x + p.w); }); });
+    if(!(maxX - minX > 60)) return [rows];
+    var hs = rows.map(function(r){ return r.h; }).sort(function(a,b){ return a - b; });
+    var medH = hs[Math.floor(hs.length / 2)] || 10;
+    var ocr = rows.some(function(r){ return r.parts.some(function(p){ return p.o; }); });
+    var best = null;
+    for(var X = minX + 20; X < maxX - 20; X += 2){
+      var runStart = -1;
+      for(var i = 0; i <= rows.length; i++){
+        var cross = i === rows.length || rows[i].parts.some(function(p){ return solid(p) && p.x < X - 1 && p.x + p.w > X + 1; });
+        if(!cross && runStart < 0) runStart = i;
+        if(cross && runStart >= 0){
+          var a = runStart, b = i;      // rows[a..b)
+          runStart = -1;
+          if(b - a < 6) continue;
+          var nL = 0, nR = 0, nBoth = 0, cL = 0, cR = 0, dL = 0, dR = 0, ends = [], starts = [];
+          // dates and cities: the right-hand "meta" column of a one-column resume
+          var dateish = function(t){ t = t.trim(); return !!matchDate(t) || /^(?:19|20)\d{2}\b/.test(t) || /^[\d./\-–— ]{2,}$/.test(t) ||
+                                            isPlace(t, true) || (cjkCount(t) > 0 && isPlace(t)) || /^[A-ZÀ-Ý][a-zà-ÿ]{2,14}$/.test(t); };
+          for(var k = a; k < b; k++){
+            var lt = rows[k].parts.filter(function(p){ return solid(p) && p.x + p.w <= X; }).map(function(p){ return p.s; }).join(" ");
+            var rt = rows[k].parts.filter(function(p){ return solid(p) && p.x >= X; }).map(function(p){ return p.s; }).join(" ");
+            var L = !!lt.trim(), R = !!rt.trim();
+            nL += L; nR += R; nBoth += L && R; cL += lt.length; cR += rt.length;
+            dL += L && dateish(lt); dR += R && dateish(rt);
+            var eL = -Infinity, sR = Infinity;
+            rows[k].parts.forEach(function(p){
+              if(!solid(p)) return;
+              if(p.x + p.w <= X) eL = Math.max(eL, p.x + p.w); else sR = Math.min(sR, p.x);
+            });
+            if(L) ends.push(eL);
+            if(R) starts.push(sR);
+          }
+          // the gutter's width, ignoring the odd row that reaches into it (a heading set closer in)
+          ends.sort(function(a, b){ return a - b; }); starts.sort(function(a, b){ return a - b; });
+          var edgeL = ends[Math.min(ends.length - 1, Math.floor(ends.length * 0.9))];
+          var edgeR = starts[Math.floor(starts.length * 0.1)];
+          // a real gutter is wider than a character; OCR'd Chinese sits on a grid, so
+          // word breaks in consecutive lines can line up into a thin false "gutter"
+          // (a text layer has no such grid: a tight but clean gap is a real gutter)
+          if(edgeR - edgeL < medH * (ocr ? 0.9 : 0.5)) continue;
+          if(nL < 3 || nR < 3) continue;
+          // a column of dates / cities beside the entries (Europass style, or right-aligned) belongs to each entry
+          if(dL / nL >= 0.5 || dR / nR >= 0.5) continue;
+          // Mostly side by side on the same lines: a "label ⇥ value" table or a date column —
+          // unless both sides are long runs of real text (OCR glues two columns' lines together)
+          var dense = Math.min(nL, nR) >= 8 && Math.min(nL, nR) / Math.max(nL, nR) >= 0.4 && cL / nL >= 12 && cR / nR >= 12;
+          if(!dense && (nBoth / Math.min(nL, nR) > 0.6 || (nBoth && Math.min(nL - nBoth, nR - nBoth) < 3))) continue;
+          var height = rows[b - 1].y - rows[a].y;
+          if(height < pageH * 0.12) continue;
+          var score = Math.min(nL, nR) * 1000 + height;
+          if(!best || score > best.score + 0.5) best = {score:score, a:a, b:b, x0:X, x1:X};
+          else if(Math.abs(score - best.score) <= 0.5 && best.a === a && best.b === b && X - best.x1 <= 2) best.x1 = X;
+        }
+      }
+    }
+    if(!best) return [rows];
+    var X0 = (best.x0 + best.x1) / 2;
+    var left = [], right = [];
+    for(var k = best.a; k < best.b; k++){
+      var r = rows[k];
+      var lp = r.parts.filter(function(p){ return p.x + p.w / 2 < X0; });
+      var rp = r.parts.filter(function(p){ return p.x + p.w / 2 >= X0; });
+      if(lp.some(solid)) left.push({y:r.y, h:r.h, parts:lp});
+      if(rp.some(solid)) right.push({y:r.y, h:r.h, parts:rp});
+    }
+    return [].concat(
+      splitColumns(rows.slice(0, best.a), pageH, depth + 1),
+      splitColumns(left, pageH, depth + 1),
+      splitColumns(right, pageH, depth + 1),
+      splitColumns(rows.slice(best.b), pageH, depth + 1));
+  }
+
+  function rowLine(r){
+    var out = "", prev = null, startX = null, textX = null, right = 0, cellX = null;
+    r.parts.forEach(function(p){
+      var hh = prev ? (prev.h + p.h) / 2 || r.h : r.h;
+      // pdf.js emits a column gap as its own blank item whose width IS the gap
+      if(p.blank){
+        if(out){ if(p.w > hh * 0.9){ out += "\t"; cellX = p.x + p.w; } else out += " "; }
+        prev = {end:p.x + p.w, h:prev ? prev.h : p.h}; return;
+      }
+      if(prev){
+        var gap = p.x - prev.end, last = out.slice(-1);
+        // OCR drops Chinese punctuation and leaves its gap behind: only a much wider gap is a column
+        if(gap > hh * (p.o ? 1.8 : 0.9)){ out += "\t"; cellX = p.x; }
+        else if(p.o && CJK_CH.test(last) && CJK_CH.test(p.s.charAt(0))){ if(gap > hh * 1.0 && !/\s$/.test(out)) out += " "; }
+        // a gap between two Chinese characters is letter-spacing, not a word break
+        else if(gap > hh * 0.22 && !(CJK_CH.test(last) && CJK_CH.test(p.s.charAt(0))) && !/\s$/.test(out)) out += " ";
+      }
+      if(startX === null) startX = p.x;
+      if(textX === null && !GLYPH_ONLY.test(p.s)) textX = p.x;
+      out += p.s; prev = {end:p.x + p.w, h:p.h};
+      right = p.x + p.w;
+    });
+    out = out.replace(/\t[ \t]*/g, "\t").replace(/[ \t]+$/,"").replace(/^\s+/,"");
+    // "•<tab>text": the gap after a bullet glyph is its hanging indent, not a column
+    out = out.replace(/^([•·・●○◆■▪*\-–—>])[ \t]+/, "$1 ");
+    // "教 育 经 历": every run is one character — close it up
+    if(/^[㐀-鿿](?: [㐀-鿿])+$/.test(out)) out = out.replace(/ /g, "");
+    // a zero-padded "01 / 02" beside an entry is a page decoration, not content
+    out = out.replace(/^0\d\t/, "");
+    var head = false, u = untrack(out);
+    if(u){ out = u; head = true; }
+    else out = untrackMixed(out);
+    var solidParts = r.parts.filter(function(p){ return !p.blank; });
+    if(solidParts.length && solidParts.every(function(p){ return p.bar; }) && out.length <= 30){
+      head = true;
+      out = out.replace(/[ \t]+[^\s㐀-鿿]{1,2}$/, "");      // the bar's slanted end read as "1" / "|"
+    }
+    var big = r.parts.reduce(function(m, p){ return !p.blank && (!m || p.s.length > m.s.length) ? p : m; }, null);
+    return {text:out, x:startX, tx:textX === null ? startX : textX, y:r.y, h:r.h, r:right, head:head, f: big && big.f,
+            lx: out.indexOf("\t") >= 0 ? cellX : null};
+  }
+
+  function layoutLines(items, pageW, pageH){
+    var rows = rowsOf(items);
+    var lines = [];
+    splitColumns(rows, pageH, 0).forEach(function(group){
+      var got = group.map(rowLine).filter(function(l){ return l.text && !/^0\d$/.test(l.text); });
+      // the column's right edge: a wrapped line runs (nearly) up to it
+      // (a percentile, so one metric badge sticking out to the right doesn't move it)
+      // (lines with a column gap are left out, so a metric badge sticking out to the right doesn't move it)
+      var rs = got.filter(function(l){ return l.text.length > 15 && l.text.indexOf("\t") < 0; }).map(function(l){ return l.r; });
+      var edge = rs.length ? Math.max.apply(null, rs) : got.reduce(function(m, l){ return Math.max(m, l.r); }, 0);
+      got.forEach(function(l){ l.cr = edge; lines.push(l); });
+    });
+    return lines;
+  }
+
+  // The same running header / footer / page number on every page is noise
+  var PAGE_NO = /^(?:page\s*|p\.\s*|第\s*)?\d{1,3}(?:\s*(?:\/|of|sur|de|共)\s*\d{1,3})?\s*页?$|^[-–—]\s*\d{1,3}\s*[-–—]$/i;
+  function dropRunningLines(pages){
+    var count = {};
+    var key = function(l){ return l.text.replace(/\d+/g, "#").replace(/\s+/g, " ").trim(); };
+    var edge = function(l, H){ return l.y < H * 0.09 || l.y > H * 0.91; };
+    pages.forEach(function(pg){
+      var seen = {};
+      pg.lines.forEach(function(l){ if(edge(l, pg.H)){ var k = key(l); if(!seen[k]){ seen[k] = 1; count[k] = (count[k] || 0) + 1; } } });
+    });
+    return pages.map(function(pg){
+      return pg.lines.filter(function(l){
+        if(!edge(l, pg.H)) return true;
+        if(PAGE_NO.test(l.text.trim())) return false;
+        return !(pages.length > 1 && count[key(l)] > 1);
+      });
+    });
+  }
+
+  // The name is the biggest type at the top of page one — put it first, so a tagline
+  // printed above it ("2027 届校园招聘 · 市场营销") isn't taken for the name
+  function nameFirst(lines, H){
+    var best = -1;
+    lines.forEach(function(l, i){
+      if(l.y > H * 0.3 || /^[\d+(]/.test(l.text) || /[。，,；;！!？?]$|@/.test(l.text)) return;
+      if(!isName(l.text.split(/\t| {2,}|\s(?=\S*(?:\.com|\.fr|\.cn|www\.))/)[0])) return;
+      if(best < 0 || l.h > lines[best].h * 1.15) best = i;
+    });
+    if(best <= 0) return lines;
+    var top = lines.splice(best, 1)[0];
+    lines.unshift(top);
+    return lines;
   }
 
   // one bullet wrapped over three visual lines is still one bullet
   function pdfJoinWrapped(lines){
     var out = [];
+    // A font used (almost) only by recognised headings is the heading font: another short
+    // standalone line in it is a heading too (「营销职能覆盖」 is not in any word list)
+    var byFont = {};
+    lines.forEach(function(l){
+      if(!l.f) return;
+      var c = byFont[l.f] || (byFont[l.f] = {sec:0, all:0});
+      c.all++; if(isSection(l.text)) c.sec++;
+    });
+    lines.forEach(function(l){
+      var c = l.f && byFont[l.f];
+      if(c && c.sec >= 2 && c.sec / c.all >= 0.6 && !l.head && l.text.length <= 16 && l.text.indexOf("\t") < 0 &&
+         !/\d/.test(l.text) && !/[.,;:!?。，；：！？]$/.test(l.text) && !isSection(l.text)) l.head = true;
+    });
     lines.forEach(function(l){
       var prev = out[out.length - 1];
       // "IT Skills: …" / "Languages: …" each open a new line even without a bullet
-      var starts = PDF_MARK.test(l.text) || !!matchDate(l.text) || PDF_LABEL.test(l.text) || isSection(l.text);
-      // a line holding a column gap is a structured row — complete on its own
-      var structured = l.text.indexOf("\t") >= 0 || (prev && prev.text.indexOf("\t") >= 0);
-      // a wrapped bullet continues under its words, not under the bullet glyph
-      var aligned = prev && (Math.abs((l.x || 0) - (prev.x || 0)) < 4 || Math.abs((l.x || 0) - (prev.tx || 0)) < 4);
-      var canJoin = prev && !starts && !structured && !PDF_END.test(prev.text) &&
-                    prev.text.length > 24 && aligned && !isSection(prev.text);
+      var starts = l.head || /^(?:GPA|Moyenne|Rank|Rang|绩点|排名|均分)\b/i.test(l.text) || PDF_MARK.test(l.text) || !!matchDate(l.text) || PDF_LABEL.test(l.text) || isSection(l.text);
+      // a row holding a column gap is structured — complete on its own, unless its last
+      // cell is running prose ("Field marketing ⇥ Ran 12 regional events … end-to-")
+      var lastCell = prev ? prev.text.split("\t").pop() : "";
+      var structured = l.text.indexOf("\t") >= 0 || (prev && prev.text.indexOf("\t") >= 0 && lastCell.length < 30 &&
+                       !(prev.lx != null && Math.abs((l.x || 0) - prev.lx) < 6));
+      // a wrapped line continues under the words, not under the bullet glyph or tag
+      var aligned = prev && (Math.abs((l.x || 0) - (prev.x || 0)) < 6 || Math.abs((l.x || 0) - (prev.tx || 0)) < 6 ||
+                             (prev.lx != null && Math.abs((l.x || 0) - prev.lx) < 6));
+      // "University of" / "Master of Science in" never ends a line on purpose
+      var dangling = prev && /\b(?:of|and|for|the|in|at|to|de|des|du|et|la|le|les|en|à|&)$/i.test(prev.text);
+      var longEnough = prev && (prev.text.length > 24 || lastCell.length > 24 ||
+                       (prev.cr && prev.r >= prev.cr - (prev.cr - prev.x) * 0.25));
+      var near = prev && (prev.y == null || l.y == null || (l.y > prev.y && l.y - prev.y < Math.max(prev.h, l.h) * 2.6));
+      // a real wrap: the next line's first word would not have fitted at the end of this one
+      var wrapped = true;
+      if(prev && prev.r && prev.cr && prev.cw){
+        var cw = prev.cw;
+        var first = (l.text.match(/^[^\s]+/) || [""])[0];
+        // Chinese: allow two characters — line-start rules push 「题，」 down together
+        var need = CJK_CH.test(first.charAt(0)) ? 2 : first.length + 1;
+        wrapped = prev.r + need * cw > prev.cr + 1;
+      }
+      // a name above its tagline, a bold title above a plain subtitle: different type, different lines
+      // (the font check only for short lines — a long wrapped bullet mixes Chinese and Latin font runs)
+      var sameType = prev && Math.abs((l.h || 0) - (prev.h || 0)) <= Math.max(l.h || 0, prev.h || 0) * 0.18 &&
+                     (!l.f || !prev.f || l.f === prev.f || prev.text.length > 40);
+      // "…fiches produits." + "Organisation de…": a finished sentence followed by a capital starts a new line
+      var sentenceEnd = prev && /[.!?]["”’)]?$/.test(prev.text) && /^[A-ZÀ-Ý]/.test(l.text);
+      var canJoin = prev && sameType && !sentenceEnd && !prev.head && !starts && !structured && !PDF_END.test(prev.text) &&
+                    (longEnough && wrapped || dangling) && aligned && near && !matchDate(prev.text) && !isSection(prev.text);
       if(canJoin){
-        var glue = /[A-Za-z0-9)+%,.;:!?]$/.test(prev.text) && /^[A-Za-z0-9(]/.test(l.text) ? " " : "";
+        var glue = /[A-Za-z0-9)+%,.;:!?'’”"]$/.test(prev.text) && /^[A-Za-z0-9(“"'‘]/.test(l.text) ? " " : "";
+        if(/[a-z]-$/.test(prev.text) && /^[a-z]/.test(l.text)) glue = "";   // "end-to-" + "end"
         prev.text += glue + l.text;
-      }else out.push(l);
+        prev.y = l.y; prev.r = l.r; prev.cw = l.r && l.text.length ? (l.r - l.x) / l.text.length : 0;
+      }else out.push({text:l.text, x:l.x, tx:l.tx, y:l.y, h:l.h, r:l.r, cr:l.cr, head:l.head, lx:l.lx, f:l.f,
+                      cw: l.r && l.text.length ? (l.r - l.x) / l.text.length : 0});
     });
-    return out.map(function(l){ return l.text; });
+    // a tracked-out heading is a heading even when its words aren't in the vocabulary
+    return out.map(function(l){ return l.head && !isSection(l.text) ? "## " + l.text : l.text; });
   }
 
-  function pdfToText(buf){
+  // Private-use glyphs, U+FFFD and control codes: the font had no usable text mapping
+  function garbled(s){
+    var t = s.replace(/\s+/g, "");
+    if(t.length < 10) return false;
+    var bad = (t.match(/[-�\u0000-\u0008\u000E-\u001F]/g) || []).length;
+    return bad / t.length > 0.15;
+  }
+
+  function pdfItems(tc, H){
+    return tc.items.map(function(it){
+      var tr = it.transform, h = Math.abs(tr[3]) || Math.abs(tr[0]) || 10;
+      return {s:it.str, x:tr[4], y:H - tr[5], w:it.width || 0, h:h, f:it.fontName};
+    });
+  }
+
+  /* ---------- OCR (only when a page has no real text) ----------
+     tesseract.js is NOT bundled: it is fetched on first use from the CV Maker site,
+     after the user agrees. The image itself never leaves the browser. */
+  var OCR_HASH = CV_TEST && location.hash.match(/[#&]ocr=([^&]+)/);
+  var OCR_BASE = (OCR_HASH && decodeURIComponent(OCR_HASH[1])) || window.CV_OCR_BASE || "https://cv-maker-amp.pages.dev/ocr/";
+  var OCR_LANGS = ["chi_sim", "eng", "fra"];
+  var ocrWorker = null, ocrAgreed = CV_TEST;     // 测试页自己带着识别组件，不用再问
+  function loadScript(src){
+    return new Promise(function(res, rej){
+      var s = document.createElement("script");
+      s.src = src; s.async = true;
+      s.onload = res;
+      s.onerror = function(){ rej(new Error(T("文字识别组件下载失败，检查一下网络"))); };
+      document.head.appendChild(s);
+    });
+  }
+  function ocrReady(progress){
+    if(ocrWorker) return ocrWorker;
+    if(!ocrAgreed && !window.confirm(T("这一页是图片，需要先下载文字识别组件（约 9 MB，来自 cv-maker-amp.pages.dev，只下载一次）才能读出文字。图片本身只在你的浏览器里识别，不会上传。继续？"))){
+      return Promise.reject(new Error(T("没有下载文字识别组件")));
+    }
+    ocrAgreed = true;
+    progress(T("正在下载文字识别组件…"));
+    ocrWorker = (window.Tesseract ? Promise.resolve() : loadScript(OCR_BASE + "tesseract.min.js")).then(function(){
+      return window.Tesseract.createWorker(OCR_LANGS, 1, {
+        workerPath: OCR_BASE + "worker.min.js",
+        corePath: OCR_BASE + "core",
+        langPath: OCR_BASE + "lang",
+        logger: function(m){
+          if(m && m.status && typeof m.progress === "number" && /load|initializ/.test(m.status))
+            progress(T("正在准备文字识别：{0}%", Math.round(m.progress * 100)));
+        }
+      });
+    }).then(function(w){
+      // keep the engine's own word gaps; we rebuild lines from the boxes anyway
+      return w.setParameters({preserve_interword_spaces:"1"}).then(function(){ return w; });
+    });
+    ocrWorker.catch(function(){ ocrWorker = null; });
+    return ocrWorker;
+  }
+  // canvas → layout items, in canvas pixels (the layout code only cares about ratios)
+  // White text on a dark bar (a common section-heading style) is invisible to the
+  // engine: flip every pixel whose surroundings are mostly dark, so it reads as
+  // dark text on white. Plain dark text never fills its neighbourhood that much.
+  function unInvert(canvas){
+    var W = canvas.width, H = canvas.height, g = canvas.getContext("2d");
+    var img = g.getImageData(0, 0, W, H), d = img.data, n = W * H, W1 = W + 1;
+    var lum = new Uint8ClampedArray(n), x, y, i, j;
+    for(i = 0, j = 0; i < n; i++, j += 4) lum[i] = (d[j] * 299 + d[j + 1] * 587 + d[j + 2] * 114) / 1000;
+    var sum = new Int32Array(W1 * (H + 1));
+    for(y = 0; y < H; y++) for(x = 0, i = 0; x < W; x++){ i += lum[y * W + x] < 100 ? 1 : 0; sum[(y + 1) * W1 + x + 1] = sum[y * W1 + x + 1] + i; }
+    function darkIn(x0, y0, x1, y1){       // share of dark pixels in [x0,x1) × [y0,y1)
+      x0 = Math.max(0, x0); y0 = Math.max(0, y0); x1 = Math.min(W, x1); y1 = Math.min(H, y1);
+      var a = (x1 - x0) * (y1 - y0);
+      return a > 0 ? (sum[y1 * W1 + x1] - sum[y0 * W1 + x1] - sum[y1 * W1 + x0] + sum[y0 * W1 + x0]) / a : 0;
+    }
+    // 1. a coarse grid of cells whose neighbourhood is mostly dark
+    var R = Math.max(8, Math.round(W / 80)), C = 4, gw = Math.ceil(W / C), gh = Math.ceil(H / C);
+    var cell = new Uint8Array(gw * gh), any = false;
+    for(y = 0; y < gh; y++) for(x = 0; x < gw; x++){
+      var cx = x * C + 2, cy = y * C + 2;
+      if(darkIn(cx - R, cy - R, cx + R + 1, cy + R + 1) > 0.6){ cell[y * gw + x] = 1; any = true; }
+    }
+    if(!any){ unRule(lum, W, H); paint(lum, d); g.putImageData(img, 0, 0); return []; }
+    // 2. each connected patch → its bounding box, grown out to the real edge of the dark area
+    var boxes = [], stack = [];
+    for(var s0 = 0; s0 < cell.length; s0++){
+      if(cell[s0] !== 1) continue;
+      var bx0 = gw, by0 = gh, bx1 = 0, by1 = 0;
+      cell[s0] = 2; stack.push(s0);
+      while(stack.length){
+        var c = stack.pop(), qx = c % gw, qy = (c - qx) / gw;
+        bx0 = Math.min(bx0, qx); bx1 = Math.max(bx1, qx); by0 = Math.min(by0, qy); by1 = Math.max(by1, qy);
+        [c - 1, c + 1, c - gw, c + gw].forEach(function(k){
+          if(k >= 0 && k < cell.length && cell[k] === 1 && Math.abs(k % gw - qx) <= 1){ cell[k] = 2; stack.push(k); }
+        });
+      }
+      var b = {x0: bx0 * C, y0: by0 * C, x1: Math.min(W, (bx1 + 1) * C), y1: Math.min(H, (by1 + 1) * C)};
+      // the window also counts dense text right next to a bar: trim edges that aren't dark themselves
+      while(b.y1 - b.y0 > 2 && darkIn(b.x0, b.y0, b.x1, b.y0 + 1) <= 0.4) b.y0++;
+      while(b.y1 - b.y0 > 2 && darkIn(b.x0, b.y1 - 1, b.x1, b.y1) <= 0.4) b.y1--;
+      while(b.x1 - b.x0 > 2 && darkIn(b.x0, b.y0, b.x0 + 1, b.y1) <= 0.3) b.x0++;
+      while(b.x1 - b.x0 > 2 && darkIn(b.x1 - 1, b.y0, b.x1, b.y1) <= 0.3) b.x1--;
+      for(var pass = 0, was = -1; pass < 4 && was !== b.x0 + b.x1 + b.y0 + b.y1; pass++){
+        was = b.x0 + b.x1 + b.y0 + b.y1;
+        while(b.y0 > 0 && darkIn(b.x0, b.y0 - 1, b.x1, b.y0) > 0.4) b.y0--;
+        while(b.y1 < H && darkIn(b.x0, b.y1, b.x1, b.y1 + 1) > 0.4) b.y1++;
+        while(b.x0 > 0 && darkIn(b.x0 - 1, b.y0, b.x0, b.y1) > 0.3) b.x0--;
+        while(b.x1 < W && darkIn(b.x1, b.y0, b.x1 + 1, b.y1) > 0.3) b.x1++;
+      }
+      // a bar is wide; a dark sidebar is big. A box the size of one character is a bold glyph — leave it
+      var bw = b.x1 - b.x0, bh = b.y1 - b.y0;
+      if(bw >= bh * 1.5 || bw > W * 0.15 || bh > W * 0.15) boxes.push(b);
+    }
+    if(!boxes.length){ unRule(lum, W, H); paint(lum, d); g.putImageData(img, 0, 0); return []; }
+    // 3. flip inside the boxes; the rest goes grey as it was
+    var flip = new Uint8Array(n);
+    boxes.forEach(function(b){ for(var y = b.y0; y < b.y1; y++) flip.fill(1, y * W + b.x0, y * W + b.x1); });
+    for(i = 0; i < n; i++) if(flip[i]) lum[i] = 255 - lum[i];
+    unRule(lum, W, H); paint(lum, d);
+    g.putImageData(img, 0, 0);
+    return boxes;
+  }
+  function paint(lum, d){ for(var i = 0, j = 0; i < lum.length; i++, j += 4) d[j] = d[j + 1] = d[j + 2] = lum[i]; }
+  // A hairline rule running on from a heading ("语言与技能 ————") makes the engine treat the
+  // whole line as a drawing and skip it. Thin, long horizontal strokes are never text.
+  function unRule(lum, W, H){
+    var L = Math.round(W * 0.06), wipe = [], x, y;
+    var ink = function(k){ return lum[k] < 235; };
+    for(y = 4; y < H - 4; y++){
+      var row = y * W;
+      x = 0;
+      while(x < W){
+        if(!ink(row + x)){ x++; continue; }
+        var x0 = x;
+        while(x < W && ink(row + x)) x++;
+        if(x - x0 < L) continue;
+        for(var k = row + x0; k < row + x; k++){
+          // only where the stroke is at most ~5 px thick (a tinted box or a photo is thicker)
+          var up = 1, dn = 1;
+          while(up <= 3 && ink(k - up * W)) up++;
+          while(dn <= 3 && ink(k + dn * W)) dn++;
+          if(up + dn <= 6) wipe.push(k);
+        }
+      }
+    }
+    // and the vertical ones: an accent bar down the side of an entry, a column divider
+    var LV = Math.round(H * 0.03);
+    for(x = 4; x < W - 4; x++){
+      var y0 = 0;
+      for(y = 0; y <= H; y++){
+        if(y < H && ink(y * W + x)) continue;
+        if(y - y0 >= LV){
+          for(var yy = y0; yy < y; yy++){
+            var kk = yy * W + x, l = 1, r = 1;
+            while(l <= 3 && ink(kk - l)) l++;
+            while(r <= 3 && ink(kk + r)) r++;
+            if(l + r <= 6) wipe.push(kk);
+          }
+        }
+        y0 = y + 1;
+      }
+    }
+    wipe.forEach(function(k){ lum[k] = 255; });
+  }
+
+  // one recognised line → layout items (photos, QR codes and icons come back as low-confidence symbol soup)
+  function ocrItems(r, items, lenient){
+    var lineNo = items.reduce(function(m, it){ return Math.max(m, it.ln); }, 0);
+    (r.data.blocks || []).forEach(function(b){ (b.paragraphs || []).forEach(function(p){ (p.lines || []).forEach(function(ln){
+      var bl = ln.baseline || {}, lh = (ln.rowAttributes && ln.rowAttributes.row_height) || (ln.bbox.y1 - ln.bbox.y0);
+      var words = (ln.words || []).filter(function(wd){
+        var t = (wd.text || "").trim();
+        if(!t || wd.confidence < (lenient ? 20 : 35)) return false;
+        if(wd.confidence < 60 && t.length <= 2 && !CJK_CH.test(t)) return false;   // a stray mark read as "1" or "iy"
+        return /[0-9A-Za-zÀ-ÿ㐀-鿿]/.test(t) || (wd.confidence > 80 && /^[•·●■▪◆*\-–—+%&]$/.test(t));
+      });
+      if(!words.length) return;
+      var conf = words.reduce(function(a, wd){ return a + wd.confidence; }, 0) / words.length;
+      if(conf < (lenient ? 40 : 50)) return;
+      lineNo++;
+      words.forEach(function(wd){
+        var bb = wd.bbox, span = (bl.x1 - bl.x0) || 1;
+        var y = bl.y0 != null ? bl.y0 + (bl.y1 - bl.y0) * ((bb.x0 - bl.x0) / span) : bb.y1;
+        items.push({s:wd.text.trim(), x:bb.x0, y:y, w:bb.x1 - bb.x0, h:lh * 0.72, ln:lineNo, o:true});
+      });
+    }); }); });
+    return items;
+  }
+  function ocrCanvas(canvas, progress, label){
+    var worker, boxes, items = [];
+    return ocrReady(progress).then(function(w){
+      worker = w;
+      progress(T("正在识别{0}里的文字…", label));
+      boxes = unInvert(canvas);
+      return w.recognize(canvas, {}, {blocks:true});
+    }).then(function(r){
+      ocrItems(r, items);
+      // a heading bar: a short wide dark box. The engine sometimes skips the text in it
+      // when it reads the whole page, so a bar that came back empty is read on its own.
+      var W = canvas.width;
+      var bars = boxes.filter(function(b){ var h = b.y1 - b.y0, w = b.x1 - b.x0; return h > W * 0.01 && h < W * 0.06 && w > h * 2 && w < W * 0.6; });
+      var inside = function(it, b){ var cx = it.x + it.w / 2, cy = it.y - it.h / 2; return cx > b.x0 && cx < b.x1 && cy > b.y0 - 4 && cy < b.y1 + 4; };
+      var chain = Promise.resolve();
+      bars.forEach(function(b){
+        if(items.some(function(it){ return inside(it, b); })) return;
+        chain = chain.then(function(){
+          // just inside the box: its outline would be read as letters
+          var k = 4;
+          return worker.recognize(canvas, {rectangle:{left:b.x0 + k, top:b.y0 + k, width:b.x1 - b.x0 - 2 * k, height:b.y1 - b.y0 - 2 * k}}, {blocks:true})
+            .then(function(r){ ocrItems(r, items, true); });
+        });
+      });
+      return chain.then(function(){
+        // text read off a dark bar is a heading, whatever it says
+        items.forEach(function(it){ if(bars.some(function(b){ return inside(it, b); })) it.bar = true; });
+        return items;
+      });
+    });
+  }
+  function noop(){}
+
+  // An image (png / jpg / webp) → text, through OCR
+  function imageToText(file, progress){
+    progress = progress || noop;
+    return createImageBitmap(file).then(function(bmp){
+      // tesseract likes ~300 dpi; a small screenshot gets scaled up first
+      var k = Math.min(3, Math.max(1, 2000 / bmp.width));
+      var c = document.createElement("canvas");
+      c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+      var g = c.getContext("2d");
+      g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+      g.drawImage(bmp, 0, 0, c.width, c.height);
+      return ocrCanvas(c, progress, T("图片")).then(function(items){
+        var lines = layoutLines(items, c.width, c.height);
+        lines.forEach(function(l){ l.text = fixCJK(l.text); });
+        var text = pdfJoinWrapped(lines).join("\n");
+        if(!text.trim()) throw new Error(T("图片里没认出文字"));
+        lastReadNote = T("这是图片，文字是识别出来的，可能有错字，导入前请对照原图核对。");
+        return text;
+      });
+    });
+  }
+
+  var lastReadNote = "";     // shown in the import preview: OCR used, odd fonts, …
+  function pdfToText(buf, progress){
+    progress = progress || noop;
     var lib = window.pdfjsLib;
     if(!lib) return Promise.reject(new Error(T("这个版本没有内置 PDF 解析")));
+    lastReadNote = "";
     return lib.getDocument({data:buf}).promise.then(function(doc){
-      var lines = [], chain = Promise.resolve();
+      var pages = [], chain = Promise.resolve(), ocrPages = 0, badPages = 0;
       for(var n = 1; n <= doc.numPages; n++){
-        (function(page){
-          chain = chain.then(function(){
-            return doc.getPage(page).then(function(pg){
-              return pg.getTextContent().then(function(tc){
-                lines = lines.concat(pdfPageLines(tc));
+        (function(no){
+          chain = chain.then(function(){ return doc.getPage(no); }).then(function(pg){
+            var vp = pg.getViewport({scale:1});
+            return pg.getTextContent().then(function(tc){
+              var items = pdfItems(tc, vp.height);
+              var all = items.map(function(i){ return i.s; }).join("");
+              var real = all.replace(/[\s-�]/g, "").length;
+              var bad = garbled(all);
+              if(real >= 20 && !bad){
+                pages.push({H:vp.height, lines:layoutLines(items, vp.width, vp.height)});
+                return;
+              }
+              // no usable text layer: a scan, a picture export, or a font without a text map
+              if(bad) badPages++;
+              var k = Math.min(4, 2000 / vp.width), v2 = pg.getViewport({scale:k});
+              var c = document.createElement("canvas");
+              c.width = Math.round(v2.width); c.height = Math.round(v2.height);
+              var g = c.getContext("2d");
+              g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+              return pg.render({canvasContext:g, viewport:v2}).promise.then(function(){
+                return ocrCanvas(c, progress, T("第 {0} 页", no));
+              }).then(function(oi){
+                ocrPages++;
+                pages.push({H:c.height, lines:layoutLines(oi, c.width, c.height)});
               });
             });
           });
         })(n);
       }
       return chain.then(function(){
+        var kept = dropRunningLines(pages);
+        if(kept.length) kept[0] = nameFirst(kept[0], pages[0].H);
+        var lines = [].concat.apply([], kept);
         lines.forEach(function(l){ l.text = fixCJK(l.text); });
         var text = pdfJoinWrapped(lines).join("\n");
-        if(!text.trim()) throw new Error(T("这份 PDF 里没有可复制的文字（可能是扫描件或图片）"));
+        if(!text.trim()) throw new Error(T("这份 PDF 里没认出文字"));
+        if(ocrPages) lastReadNote = T("有 {0} 页是图片{1}，文字是识别出来的，可能有错字，导入前请对照原文核对。",
+                                      ocrPages, badPages ? T("或字体无法直接读取") : "");
         return text;
       });
     });
   }
 
+  if(CV_TEST) window.CVImport = {pdfToText:pdfToText, imageToText:imageToText, docxToText:function(b){ return docxToText(b); },
+                                  parseResume:parseResume, note:function(){ return lastReadNote; }};
   // .docx is a zip; browsers can inflate it natively, so no library is needed
   function docxToText(buf){
     var dv = new DataView(buf), n = buf.byteLength, eocd = -1;
@@ -2618,7 +3339,10 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       var name = /linkedin\./i.test(host) ? "LinkedIn" : /github\./i.test(host) ? "GitHub" : host;
       var sp = el("span");
       sp.appendChild(el("b", null, name));
-      sp.appendChild(document.createTextNode(S.opts.lang === "en" ? "scan to view" : "扫码查看"));
+      // 二维码下面那行小字可以直接改（法语简历写 « scanner »）；没改过就按正文语言给个默认
+      var note = ed("span","qr-note","header.qrNote", T("二维码说明"));
+      if(!strip(S.data.header.qrNote || "").trim()) note.textContent = S.opts.lang === "en" ? "scan to view" : "扫码查看";
+      sp.appendChild(note);
       a.appendChild(sp);
       a.addEventListener("click", function(e){ if(S.mode === "edit") e.preventDefault(); });
       box.appendChild(a);
@@ -2646,7 +3370,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   /* 要点开头的小标题 —— 【区域获客】、「媒体投放管理」、Field marketing: —— 在卡片版式里画成色块。
      只改显示：括号 / 冒号在显示时摘掉，输入时原样装回去，数据里的原文一个字不动，切回经典版式照旧。 */
   var TAG_BR = /^(\s*)<(strong|b)>\s*([【「\[])([\s\S]*?)([】」\]])\s*<\/\2>(\s*)/;
-  var TAG_CO = /^(\s*)<(strong|b)>([^<]*?)\s*([:：])\s*<\/\2>(\s*)/;
+  var TAG_CO = /^(\s*)<(strong|b)>([^<]*?)(\s*[:：])\s*<\/\2>(\s*)/;   // 冒号前的空格（法语 « : »）算进 R，存回去时原样带上
   function tagify(box, html){
     var m = html.match(TAG_BR), L, R, inner, tag, sp;
     if(m){ L = m[3]; R = m[5]; inner = m[4]; tag = m[2]; sp = m[6]; }
@@ -3442,7 +4166,38 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     if(wasEditing) document.body.classList.add("editing");
   }
 
+  /* 卡片版式「主栏撑满到页底」：量出主栏离第一页正文底边还差多少，
+     按 要点间隔 ×1、经历间隔 ×2 的权重均匀摊进去。只在主栏整个落在第一页时才摊；
+     「排满 N 页」量高度前先清零，免得把撑出来的空白当成内容。 */
+  function clearFill(){
+    paper.style.setProperty("--fill-b", "0px");
+    paper.style.setProperty("--fill-e", "0px");
+  }
+  function fillMain(){
+    clearFill();
+    if(!isCard() || S.opts.cardFill === false) return;
+    var main = paper.querySelector(".cmain");
+    if(!main) return;
+    var wasEditing = document.body.classList.contains("editing");
+    if(wasEditing) document.body.classList.remove("editing");
+    paper.style.minHeight = "0px";
+    var bottom = topIn(main) + main.offsetHeight;
+    var target = A4 - (Number(S.style.padY) || 0);
+    var cases = [].slice.call(main.querySelectorAll(".entry.case"));
+    var units = 0;
+    cases.forEach(function(c){ units += Math.max(0, c.querySelectorAll(".bl > li").length - 1); });
+    units += Math.max(0, cases.length - 1) * 2;
+    var extra = target - bottom - 2;
+    if(extra > 0 && units > 0 && bottom <= target){
+      var per = Math.min(16, extra / units);
+      paper.style.setProperty("--fill-b", per.toFixed(2) + "px");
+      paper.style.setProperty("--fill-e", (per * 2).toFixed(2) + "px");
+    }
+    if(wasEditing) document.body.classList.add("editing");
+  }
+
   function contentHeight(){
+    clearFill();
     paginate();
     paper.style.minHeight = "0px";
     var h = paper.offsetHeight;
@@ -3451,6 +4206,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   }
   function guides(){
     paper.querySelectorAll(".pagemark").forEach(function(n){ n.remove(); });
+    fillMain();
     paginate();
     var pages = snapPages();
     paper.classList.toggle("guides", !!S.guides);
@@ -3697,27 +4453,260 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   var impHint = document.getElementById("imp-hint");
   var pending = null;
 
-  function openImport(text){
+  /* ---------- import preview: the parse as a tree you can drag into shape ----------
+     Sections, entries and bullets can be dragged anywhere: reorder sections, move an
+     entry to another section, move a bullet to another entry. Dropping on「新板块」
+     starts a new section. Every change edits `pending` directly; re-parsing the text
+     starts over from the text. */
+  var itree = document.getElementById("itree");
+  var drag = null;          // {k:"s"|"e"|"b", s, e, b}
+  var treeDirty = false;
+  function bt(b){ return typeof b === "string" ? b : (b && b.t) || ""; }
+  function plain(h){ return strip(h).replace(/\s+/g, " ").trim(); }
+  function entryText(en){
+    return [plain(en.org), plain(en.sub), plain(en.date)].filter(Boolean).join(" · ");
+  }
+  // an entry dropped into a tag section becomes one 「label：text」 line, and back
+  function toChip(en){
+    if(en.label != null) return en;
+    var rest = [plain(en.sub)].concat((en.bullets || []).map(function(b){ return plain(bt(b)); })).filter(Boolean).join("；");
+    return rest ? {label: esc(plain(en.org)), text: esc(rest)} : {label:"", text: esc(plain(en.org) || plain(en.date))};
+  }
+  function toEntry(c){
+    if(c.label == null) return c;
+    return c.label ? {org:c.label, date:"", sub:"", place:"", note:"", bullets: c.text ? [c.text] : []}
+                   : {org:c.text, date:"", sub:"", place:"", note:"", bullets:[]};
+  }
+  function fitKind(sec, item){ return sec.kind === "chip" ? toChip(item) : toEntry(item); }
+  function newSec(title, kind){ return {title: esc(title), kind: kind || "entry", entries: []}; }
+
+  function treeChanged(){
+    treeDirty = true;
+    pending.sections = pending.sections.filter(function(s){ return s.entries.length || s.keep; });
+    renderTree();
+    ipreview.textContent = T("{0} 确认后会替换当前正文（排版设置保留）。", summarize(pending));
+    iapply.disabled = !pending.sections.length;
+  }
+
+  // where inside `list` the pointer is: index to insert before
+  function dropIndex(list, sel, y){
+    var kids = Array.prototype.filter.call(list.children, function(n){ return n.matches(sel); });
+    for(var i = 0; i < kids.length; i++){
+      var r = kids[i].getBoundingClientRect();
+      if(y < r.top + r.height / 2) return i;
+    }
+    return kids.length;
+  }
+  function clearMarks(){
+    Array.prototype.forEach.call(itree.querySelectorAll(".it-over,.it-mark"), function(n){
+      n.classList.remove("it-over"); n.classList.remove("it-mark");
+    });
+  }
+
+  function moveItem(fromS, fromE, toS, idx){
+    var src = pending.sections[fromS], dst = pending.sections[toS];
+    var item = src.entries.splice(fromE, 1)[0];
+    if(src === dst && fromE < idx) idx--;
+    dst.entries.splice(idx, 0, fitKind(dst, item));
+  }
+  function moveBullet(s, e, b, toS, toE, idx){
+    var src = pending.sections[s].entries[e], txt = src.bullets.splice(b, 1)[0];
+    var dst = pending.sections[toS];
+    if(dst.kind === "chip"){ dst.entries.splice(toE == null ? dst.entries.length : toE + 1, 0, {label:"", text: esc(plain(bt(txt)))}); return; }
+    var en = dst.entries[toE];
+    if(src === en && b < idx) idx--;
+    en.bullets.splice(idx == null ? en.bullets.length : idx, 0, txt);
+  }
+  // drop on "new section": whatever was dragged moves into a fresh section
+  function toNewSection(){
+    var sec = newSec(T("新板块"));
+    if(drag.k === "e"){
+      var it = pending.sections[drag.s].entries.splice(drag.e, 1)[0];
+      if(it.label != null) sec.kind = "chip";
+      sec.entries.push(it);
+    }else if(drag.k === "b"){
+      var txt = pending.sections[drag.s].entries[drag.e].bullets.splice(drag.b, 1)[0];
+      sec.entries.push({org:"", date:"", sub:"", place:"", note:"", bullets:[txt]});
+    }else return;
+    pending.sections.push(sec);
+  }
+
+  function onDrop(ev){
+    if(!drag) return;
+    ev.preventDefault();
+    var t = ev.target, y = ev.clientY, sEl = t.closest(".it-sec"), eEl = t.closest(".it-ent");
+    var s = sEl ? Number(sEl.dataset.s) : -1, e = eEl ? Number(eEl.dataset.e) : -1;
+    if(t.closest(".it-new")) toNewSection();
+    else if(drag.k === "s"){
+      var to = dropIndex(itree.querySelector(".it-secs"), ".it-sec", y);
+      var sec = pending.sections.splice(drag.s, 1)[0];
+      pending.sections.splice(drag.s < to ? to - 1 : to, 0, sec);
+    }else if(drag.k === "e" && s >= 0){
+      moveItem(drag.s, drag.e, s, dropIndex(sEl.querySelector(".it-ents"), ".it-ent", y));
+    }else if(drag.k === "b" && s >= 0){
+      var dst = pending.sections[s];
+      if(dst.kind === "chip") moveBullet(drag.s, drag.e, drag.b, s, e >= 0 ? e : null);
+      else if(e >= 0) moveBullet(drag.s, drag.e, drag.b, s, e, dropIndex(eEl.querySelector(".it-bl"), ".it-b", y));
+      else{                                    // dropped on a section's title: a new entry at its top
+        var txt = pending.sections[drag.s].entries[drag.e].bullets.splice(drag.b, 1)[0];
+        dst.entries.unshift({org:"", date:"", sub:"", place:"", note:"", bullets:[txt]});
+      }
+    }
+    drag = null; clearMarks();
+    treeChanged();
+  }
+  function onOver(ev){
+    if(!drag) return;
+    var t = ev.target, ok = false, mark = null;
+    if(t.closest(".it-new")){ ok = drag.k !== "s"; mark = t.closest(".it-new"); }
+    else if(drag.k === "s"){ ok = !!t.closest(".it-sec"); mark = t.closest(".it-sec"); }
+    else if(drag.k === "e"){ ok = !!t.closest(".it-sec"); mark = t.closest(".it-ent") || t.closest(".it-sec"); }
+    else if(drag.k === "b"){ ok = !!t.closest(".it-sec"); mark = t.closest(".it-ent") || t.closest(".it-sec"); }
+    if(!ok) return;
+    ev.preventDefault();
+    ev.dataTransfer.dropEffect = "move";
+    if(mark && !mark.classList.contains("it-over")){ clearMarks(); mark.classList.add("it-over"); }
+  }
+  itree.addEventListener("dragover", onOver);
+  itree.addEventListener("drop", onDrop);
+  itree.addEventListener("dragend", function(){ drag = null; clearMarks(); });
+  itree.addEventListener("dragleave", function(ev){ if(ev.target === itree) clearMarks(); });
+
+  function grip(){
+    var g = el("span", "it-grip", "⋮⋮");
+    g.setAttribute("aria-hidden", "true");
+    return g;
+  }
+  function dragOn(node, k, s, e, b){
+    node.draggable = true;
+    node.addEventListener("dragstart", function(ev){
+      ev.stopPropagation();
+      drag = {k:k, s:s, e:e, b:b};
+      ev.dataTransfer.effectAllowed = "move";
+      try{ ev.dataTransfer.setData("text/plain", k); }catch(_){}
+      node.classList.add("it-dragging");
+    });
+    node.addEventListener("dragend", function(){ node.classList.remove("it-dragging"); });
+  }
+  function tbtn(txt, tip, fn){
+    var b = el("button", "it-btn", txt);
+    b.type = "button"; b.title = tip; b.setAttribute("aria-label", tip);
+    b.addEventListener("click", function(ev){ ev.stopPropagation(); fn(); treeChanged(); });
+    return b;
+  }
+
+  function renderTree(){
+    itree.innerHTML = "";
+    if(!pending){ itree.hidden = true; return; }
+    itree.hidden = false;
+    var h = pending.header;
+    var head = el("div", "it-head");
+    head.appendChild(el("b", "", plain(h.name)));
+    head.appendChild(el("span", "", " · " + h.contacts.map(function(c){ return plain(c.text); }).filter(Boolean).join("  ·  ")));
+    if(h.summary) head.appendChild(el("div", "it-sum", plain(h.summary)));
+    itree.appendChild(head);
+
+    var secs = el("div", "it-secs");
+    pending.sections.forEach(function(sec, si){
+      var S_ = el("div", "it-sec" + (sec.kind === "chip" ? " it-chip" : ""));
+      S_.dataset.s = si;
+      var sh = el("div", "it-sh");
+      dragOn(sh, "s", si);
+      sh.appendChild(grip());
+      var title = el("input", "it-title");
+      title.value = plain(sec.title);
+      title.setAttribute("aria-label", T("板块名"));
+      title.addEventListener("change", function(){ sec.title = esc(title.value.trim() || T("新板块")); treeDirty = true; });
+      title.addEventListener("mousedown", function(ev){ ev.stopPropagation(); });
+      sh.appendChild(title);
+      sh.appendChild(tbtn(sec.kind === "chip" ? T("标签") : T("经历"), T("切换板块类型：经历（标题 + 要点）/ 标签（一行一条）"), function(){
+        sec.kind = sec.kind === "chip" ? "entry" : "chip";
+        sec.entries = sec.entries.map(function(x){ return fitKind(sec, x); });
+      }));
+      sh.appendChild(tbtn("×", T("删掉这个板块"), function(){ pending.sections.splice(si, 1); }));
+      S_.appendChild(sh);
+
+      var ents = el("div", "it-ents");
+      sec.entries.forEach(function(en, ei){
+        var E = el("div", "it-ent");
+        E.dataset.e = ei;
+        dragOn(E, "e", si, ei);
+        var eh = el("div", "it-eh");
+        eh.appendChild(grip());
+        if(sec.kind === "chip"){
+          eh.appendChild(el("span", "it-et", (en.label ? plain(en.label) + " " : "") + plain(en.text)));
+        }else{
+          eh.appendChild(el("span", "it-et", entryText(en) || T("（无标题）")));
+          if(ei > 0) eh.appendChild(tbtn("↑", T("并到上一条经历里"), function(){
+            var prev = sec.entries[ei - 1], head = entryText(en);
+            if(head) prev.bullets.push(esc(head));
+            prev.bullets = prev.bullets.concat(en.bullets);
+            sec.entries.splice(ei, 1);
+          }));
+        }
+        eh.appendChild(tbtn("⇱", T("把这一行升为板块名，后面的条目都归它"), function(){
+          var t = sec.kind === "chip" ? plain((en.label || "") + " " + (en.text || "")) : plain(en.org) || entryText(en);
+          var ns = newSec(t, isChipSection(t) ? "chip" : sec.kind);
+          var rest = sec.entries.splice(ei);
+          rest.shift();
+          if(en.bullets && en.bullets.length) rest.unshift({org:"", date:"", sub:"", place:"", note:"", bullets:en.bullets});
+          ns.entries = rest.map(function(x){ return fitKind(ns, x); });
+          ns.keep = true;
+          pending.sections.splice(si + 1, 0, ns);
+        }));
+        eh.appendChild(tbtn("×", T("删掉这一条"), function(){ sec.entries.splice(ei, 1); }));
+        E.appendChild(eh);
+        if(sec.kind !== "chip"){
+          var ul = el("ul", "it-bl");
+          (en.bullets || []).forEach(function(b, bi){
+            var li = el("li", "it-b");
+            dragOn(li, "b", si, ei, bi);
+            li.appendChild(el("span", "it-bt", plain(bt(b))));
+            li.appendChild(tbtn("⇱", T("升为一条经历的标题"), function(){
+              var moved = en.bullets.splice(bi);
+              var head = moved.shift();
+              sec.entries.splice(ei + 1, 0, {org: esc(plain(bt(head))), date:"", sub:"", place:"", note:"", bullets: moved});
+            }));
+            li.appendChild(tbtn("×", T("删掉这条要点"), function(){ en.bullets.splice(bi, 1); }));
+            ul.appendChild(li);
+          });
+          E.appendChild(ul);
+        }
+        ents.appendChild(E);
+      });
+      S_.appendChild(ents);
+      secs.appendChild(S_);
+    });
+    itree.appendChild(secs);
+    var nz = el("div", "it-new", T("＋ 拖到这里，新建一个板块"));
+    itree.appendChild(nz);
+  }
+
+  function openImport(text, note){
     pending = null;
     iapply.disabled = true;
     ipreview.textContent = "";
+    renderTree();
     if(text != null) itext.value = text;
     isheet.classList.add("on");
     itext.focus();
-    if(text != null) doParse();
+    if(text != null) doParse(note);
   }
   function closeImport(){ isheet.classList.remove("on"); }
 
-  function doParse(){
+  function doParse(note){
     var d = parseResume(itext.value);
+    treeDirty = false;
     if(!d){
-      pending = null; iapply.disabled = true;
+      pending = null; iapply.disabled = true; renderTree();
       ipreview.textContent = T("没能识别出内容。确认粘贴的是简历正文，并且「教育经历」「实习经历」这类板块名各自单独成行。");
       return;
     }
     pending = d;
     iapply.disabled = false;
-    ipreview.textContent = T("{0} 确认后会替换当前正文（排版设置保留）。", summarize(d));
+    renderTree();
+    ipreview.textContent = (typeof note === "string" && note ? note + " " : "") +
+      T("{0} 确认后会替换当前正文（排版设置保留）。", summarize(d));
   }
 
   function applyImport(){
@@ -3729,6 +4718,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     saveVersions();
 
     var photo = S.data.header.photo;
+    pending.sections.forEach(function(s){ delete s.keep; });
     S.data = pending;
     S.data.header.photo = photo;            // keep the photo you already uploaded
     S.activeId = null;
@@ -3743,7 +4733,10 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   }
 
   document.getElementById("imp-open").addEventListener("click", function(){ openImport(null); });
-  document.getElementById("iparse").addEventListener("click", doParse);
+  document.getElementById("iparse").addEventListener("click", function(){
+    if(treeDirty && !window.confirm(T("按左边的文字重新识别，右边拖拽调整过的结构会丢掉。继续？"))) return;
+    doParse();
+  });
   iapply.addEventListener("click", applyImport);
   document.getElementById("iclose").addEventListener("click", closeImport);
   isheet.addEventListener("click", function(e){ if(e.target === isheet) closeImport(); });
@@ -3753,23 +4746,27 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   impInput.addEventListener("change", function(){
     var f = impInput.files && impInput.files[0];
     if(!f) return;
+    lastReadNote = "";
     impHint.textContent = T("正在读取 {0}…", f.name);
+    var progress = function(msg){ impHint.textContent = msg; };
     var done = function(t){
       impHint.textContent = T("已读取 {0}，请在弹窗里核对解析结果。", f.name);
-      openImport(t);
+      openImport(t, lastReadNote);
     };
     var fail = function(err){
       impHint.textContent = T("读不了这个文件：{0}。可以改用「粘贴文本导入」：在原文件里全选复制，再粘进来。",
         (err && err.message ? err.message : err));
     };
     if(/\.pdf$/i.test(f.name)){
-      f.arrayBuffer().then(pdfToText).then(done).catch(fail);
+      f.arrayBuffer().then(function(buf){ return pdfToText(buf, progress); }).then(done).catch(fail);
+    }else if(/\.(png|jpe?g|webp|bmp|gif)$/i.test(f.name) || /^image\//.test(f.type)){
+      imageToText(f, progress).then(done).catch(fail);
     }else if(/\.docx$/i.test(f.name)){
       f.arrayBuffer().then(docxToText).then(done).catch(fail);
     }else if(/\.(txt|md|markdown)$/i.test(f.name)){
       f.text().then(done).catch(fail);
     }else{
-      fail(new Error(T("只支持 .pdf / .docx / .txt / .md")));
+      fail(new Error(T("只支持 .pdf / .docx / .txt / .md 和图片")));
     }
     impInput.value = "";
   });
@@ -3839,7 +4836,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   }
 
   /* ---------- 版式模板：经典单栏 / 卡片双栏 ---------- */
-  var CARD_CHK = [["c-toc","cardToc"],["c-nums","cardNums"],["c-rail","cardRail"],["c-tags","cardTags"],["c-qr","cardQR"]];
+  var CARD_CHK = [["c-toc","cardToc"],["c-nums","cardNums"],["c-rail","cardRail"],["c-tags","cardTags"],["c-qr","cardQR"],["c-fill","cardFill"]];
   function syncLayoutUI(){
     pressGroup("#layoutsel", "lay", S.opts.layout || "classic");
     document.getElementById("card-opts").hidden = !isCard();
